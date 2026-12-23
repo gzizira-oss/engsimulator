@@ -9,7 +9,7 @@ Une phase est terminée quand son critère est rempli, pas à une date.
 - [x] Dépôt sur GitHub et intégration continue active
 
 ## Phase 2 : fiabilité (hydraulique et pneumatique d'abord)
-- [ ] Une source publiée pour chaque outil (niveau A)
+- [ ] Une source publiée pour chaque outil (niveau A) : vérin, pompe et moteur, puissance, conduites faits
 - [ ] Relecture par un technicien ou un formateur
 - [ ] HydroSim : fuites, température, courbes de pompe
 

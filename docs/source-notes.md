@@ -1,0 +1,6 @@
+## Notes on the sources
+
+- The values were read from the PDFs through an automated text extraction and cross-checked by recalculating them. A person should still open each PDF and confirm them.
+- Lecture 13, example 1.5: the extracted retraction force is 42.2 kN, but 120 bar on an 80/40 mm annulus gives 45.2 kN. It may be an error in the source or in the extraction, so no test uses it.
+- Some other examples in lectures 8 and 11 came out garbled (a flow or pressure value); they are not used.
+- These are teaching examples, not measurements on equipment. A specialist review is still required.
