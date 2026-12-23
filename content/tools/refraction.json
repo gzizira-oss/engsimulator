@@ -1,0 +1,5 @@
+{
+ "principle": "Light changes direction when it changes speed. Going into a lower index it can be totally reflected.",
+ "formula": "n1 sin θ1 = n2 sin θ2.",
+ "tryThis": "Increase the angle past the critical angle, as inside an optical fibre."
+}

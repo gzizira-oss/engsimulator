@@ -1,0 +1,5 @@
+{
+ "principle": "A slender column can fail sideways long before the material yields. End fixity changes its effective length.",
+ "formula": "Euler load = π² E I ÷ (K L)².",
+ "tryThis": "Compare pinned ends with fixed ends."
+}

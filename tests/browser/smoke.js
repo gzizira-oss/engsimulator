@@ -1,0 +1,33 @@
+// opens every built page in Chromium: no script error, no broken link, no sideways scroll on a phone
+const fs = require("fs"), path = require("path"), assert = require("node:assert"), { pathToFileURL } = require("url");
+const { chromium } = require("playwright");
+const DIST = path.join(__dirname, "../../dist"), SITE = path.join(DIST, "site");
+(async () => {
+  const browser = await chromium.launch(), page = await browser.newPage(), problems = [];
+  page.on("pageerror", e => problems.push(`${page.url()}: ${e.message}`));
+  const files = fs.readdirSync(SITE).filter(f => f.endsWith(".html"));
+  const check = async url => {
+    await page.setViewportSize({ width: 390, height: 800 }); await page.goto(url); await page.waitForTimeout(80);
+    if (await page.evaluate(() => document.documentElement.scrollWidth > 390)) problems.push("sideways scroll: " + url);
+    if (/\bNaN\b|\bundefined\b/.test(await page.innerText("main"))) problems.push("NaN or undefined shown: " + url);
+  };
+  for (const f of files) {
+    await check(pathToFileURL(path.join(SITE, f)).href);
+    for (const href of await page.$$eval("a[href]", l => l.map(a => a.getAttribute("href")))) {
+      const target = href.replace(/^\//, "").split(/[#?]/)[0];
+      if (target && !/^https?:/.test(href) && !fs.existsSync(path.join(SITE, target))) problems.push(`broken link in ${f}: ${href}`);
+    }
+  }
+  const single = pathToFileURL(path.join(DIST, "EngSimulator.html")).href;
+  await check(single);
+  const ids = await page.$$eval("#sections .card", l => [...new Set(l.map(a => a.hash.slice(1)))]);
+  for (const id of ids) await check(single + "#" + id);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const app of ["hydrosim", "pneusim", "electrosim"]) {
+    await page.goto(pathToFileURL(path.join(SITE, "apps", app + ".html")).href);
+    await page.selectOption("#example", { index: 1 }); await page.click("#run"); await page.waitForTimeout(500);
+  }
+  await browser.close();
+  assert.deepStrictEqual(problems, []);
+  console.log(`browser check passed: ${files.length} pages, ${ids.length} tools in the single file, 3 builders`);
+})().catch(e => { console.error(e.message); process.exit(1); });

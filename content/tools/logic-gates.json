@@ -1,0 +1,5 @@
+{
+ "principle": "Logic gates combine binary signals and are the base of control systems.",
+ "formula": "AND, OR, NOT, NAND, NOR and XOR each have their own truth table.",
+ "tryThis": "Find which gates can be built from NAND only."
+}

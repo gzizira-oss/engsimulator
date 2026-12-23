@@ -1,0 +1,5 @@
+{
+ "principle": "A lever balances moments about its pivot, trading distance for force.",
+ "formula": "Effort × effort arm = load × load arm.",
+ "tryThis": "Move the pivot towards the load and watch the effort fall."
+}

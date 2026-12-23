@@ -1,0 +1,5 @@
+{
+ "principle": "A pneumatic cylinder's force comes from supply pressure on the piston, reduced by friction. Each stroke uses a volume of compressed air.",
+ "formula": "Force = pressure × area × efficiency. Free air use depends on the absolute pressure ratio.",
+ "tryThis": "Raise the cycle rate and see the air consumption grow."
+}

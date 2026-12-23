@@ -1,0 +1,5 @@
+{
+ "principle": "Mohr's circle shows how normal and shear stress change with the orientation of a cut through a loaded part.",
+ "formula": "Centre = (σx + σy) ÷ 2. Radius = √(((σx − σy) ÷ 2)² + τ²).",
+ "tryThis": "Set the shear stress to zero and read the principal stresses."
+}

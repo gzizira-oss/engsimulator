@@ -1,0 +1,5 @@
+{
+ "principle": "Coloured bands give a resistor's value, multiplier and tolerance.",
+ "formula": "Digit bands, then the multiplier band, then tolerance.",
+ "tryThis": "Build 4.7 kΩ and check the colours."
+}

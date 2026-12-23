@@ -1,0 +1,7 @@
+[
+ {"tool":"pneumatic-cylinder","set":{},"output":"Extension force","expected":1060.3,"source":"author hand calculation"},
+ {"tool":"pneumatic-cylinder","set":{},"output":"Free air per cycle","expected":5,"source":"author hand calculation"},
+ {"tool":"air-receiver","set":{},"output":"Run time","expected":159.9,"source":"author hand calculation"},
+ {"tool":"frl","set":{},"output":"Design flow","expected":1560,"source":"author hand calculation"},
+ {"tool":"frl","set":{},"output":"Typical port size","expected":"G3/8","source":"author hand calculation"}
+]

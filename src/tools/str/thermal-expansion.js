@@ -1,0 +1,5 @@
+add("thermal-expansion", "str", "Thermal Expansion", "Change in length and the stress created if expansion is blocked.",
+  [S("m", "Material", [["steel", "Steel"], ["alu", "Aluminium"], ["cu", "Copper"], ["inox", "Stainless steel 304"]]), N("L", "Length", "m", 10, .01, 1000), N("t1", "Initial temperature", "°C", 20, -100, 800), N("t2", "Final temperature", "°C", 80, -100, 800)],
+  v => { const [a, E] = { steel: [12e-6, 210000], alu: [23e-6, 69000], cu: [17e-6, 117000], inox: [17.3e-6, 193000] }[v.m], dT = v.t2 - v.t1, dL = a * v.L * 1000 * dT, s = E * a * dT;
+    return { dL, dT, out: [["Temperature change", dT, "K"], ["Change in length", dL, "mm"], ["Final length", v.L + dL / 1000, "m"], ["Stress if fully restrained", Math.abs(s), "MPa " + (s > 0 ? "compression" : s < 0 ? "tension" : "")]] }; },
+  (g, v, r, t) => { const u = (1 - Math.cos(t * 1.5)) / 2, ext = clamp(r.dL * 6, -150, 150) * u, col = r.dT > 0 ? RED : BLUE; D.rect(g, 80, 130, 30, 160, STEEL); D.rect(g, 110, 180, 480 + ext, 60, r.dT > 0 ? OIL : OIL2, col); D.line(g, 590, 150, 590, 270, MUTED, 2, [5, 5]); big(g, fmt(r.dL) + " mm", col); D.text(g, 400, 340, "Movement exaggerated", MUTED); });

@@ -1,0 +1,4 @@
+[
+ {"tool":"pid-control","set":{"ki":0,"kd":0},"output":"Error at 20 s","expected":20,"source":"closed-form: final value Kp/(1+Kp) for proportional control"},
+ {"tool":"pid-control","set":{"ki":0,"kd":0},"output":"Overshoot","expected":8.4,"tolerance":0.03,"source":"closed-form second-order step response, damping z/sqrt(1+Kp)"}
+]

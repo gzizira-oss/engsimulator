@@ -1,0 +1,5 @@
+{
+ "principle": "Tightening torque creates clamp force in a bolt, but most of it is spent against friction.",
+ "formula": "T ≈ K × F × d.",
+ "tryThis": "Lubricate the thread by lowering K and see the preload rise for the same torque."
+}

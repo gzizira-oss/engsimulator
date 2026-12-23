@@ -1,0 +1,5 @@
+{
+ "principle": "For small swings the period of a simple pendulum depends on its length and gravity, not on its mass.",
+ "formula": "T = 2π √(L ÷ g).",
+ "tryThis": "Increase the amplitude and compare with the small-angle period."
+}

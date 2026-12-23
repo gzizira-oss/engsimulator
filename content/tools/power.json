@@ -1,0 +1,5 @@
+{
+ "principle": "Hydraulic power is the product of pressure and flow. Pump losses turn into heat that the tank or a cooler must remove.",
+ "formula": "Power (kW) = pressure (bar) × flow (L/min) ÷ 600.",
+ "tryThis": "Lower the efficiency and note how much extra motor power becomes heat."
+}

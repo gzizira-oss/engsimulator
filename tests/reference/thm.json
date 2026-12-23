@@ -1,0 +1,8 @@
+[
+ {"tool":"venturi","set":{},"output":"Throat velocity","expected":10.61,"source":"author hand calculation"},
+ {"tool":"venturi","set":{},"output":"Pressure drop","expected":0.5277,"source":"author hand calculation"},
+ {"tool":"ideal-gas","set":{},"output":"Absolute pressure","expected":1.088,"source":"author hand calculation"},
+ {"tool":"heat-wall","set":{},"output":"U-value","expected":3.493,"tolerance":0.005,"source":"author hand calculation"},
+ {"tool":"otto-cycle","set":{},"output":"Thermal efficiency","expected":60.19,"source":"author hand calculation"},
+ {"tool":"tank-orifice","set":{},"output":"Flow rate","expected":73.2,"tolerance":0.005,"source":"author hand calculation"}
+]

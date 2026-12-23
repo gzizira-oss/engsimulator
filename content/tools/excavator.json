@@ -1,0 +1,5 @@
+{
+ "principle": "The boom cylinders hold the moment created by the bucket load and the arm weights. Reaching further out increases that moment.",
+ "formula": "Moment = sum of each weight × its horizontal distance from the boom foot.",
+ "tryThis": "Extend the stick with the same load and compare the cylinder pressure."
+}

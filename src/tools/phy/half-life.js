@@ -1,0 +1,4 @@
+add("half-life", "phy", "Radioactive Decay", "How much of a sample remains after a given time.",
+  [N("N0", "Initial quantity", "units", 1000, 1, 1e8), N("T", "Half-life", "years", 5730, 1e-6, 1e10), N("t", "Elapsed time", "years", 11460, 0, 1e11)],
+  v => { const k = v.t / v.T, left = v.N0 * .5 ** k, pts = []; for (let i = 0; i <= 60; i++) pts.push([i / 10, v.N0 * .5 ** (i / 10)]); return { pts, k, out: [["Remaining", left, "units"], ["Remaining fraction", .5 ** k * 100, "%"], ["Decayed", v.N0 - left, "units"], ["Half-lives elapsed", k, ""], ["Decay constant", Math.LN2 / v.T, "1/year"]] }; },
+  (g, v, r, t) => { D.plot(g, 70, 60, 420, 290, [[r.pts, RED]], "half-lives", "quantity", r.k); const k = (t % 8) / 8 * Math.min(6, Math.max(1, r.k)); for (let i = 0; i < 100; i++) { const alive = ((i * 37) % 100) / 100 < .5 ** k; D.circle(g, 550 + (i % 10) * 24, 90 + Math.floor(i / 10) * 24, 8, alive ? "#4dffc3" : STEEL, null); } });

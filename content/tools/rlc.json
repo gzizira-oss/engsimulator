@@ -1,0 +1,5 @@
+{
+ "principle": "A series RLC circuit resonates where the inductive and capacitive reactances cancel.",
+ "formula": "f0 = 1 ÷ (2π √(LC)).",
+ "tryThis": "Lower the resistance and watch the resonance peak sharpen."
+}

@@ -1,0 +1,28 @@
+// builds dist/EngSimulator.html (offline, one file) and dist/site/ (one page per tool)
+const fs = require("fs"), path = require("path");
+const { ROOT, read, calculatorFiles, infoScript } = require("../lib/sources");
+const buildSite = require("./site");
+const DIST = path.join(ROOT, "dist");
+const fill = (template, values) => template.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in values)) throw new Error("unknown placeholder " + m); return values[k]; });
+const trim = s => s.replace(/\n$/, "");
+
+const APPS = {
+  hydrosim: ["hydraulic", ["src/apps/hydraulic/engine.js", "src/apps/hydraulic/ui.js"]],
+  pneusim: ["pneumatic", ["src/apps/pneumatic/engine.js", "src/apps/pneumatic/ui.js"]],
+  electrosim: ["electro", ["src/apps/pneumatic/engine.js", "src/apps/electro/elec.js", "src/apps/electro/eui.js", "src/apps/pneumatic/ui.js"]]
+};
+const apps = {};
+for (const [id, [name, scripts]] of Object.entries(APPS)) {
+  const prefix = id === "electrosim" ? "\nwindow.ELECTRO=true;\n" : "\n";
+  apps[id] = fill(trim(read(`src/apps/${name}/template.html`)), { CSS: trim(read(`src/styles/app-${name}.css`)), SCRIPT: prefix + scripts.map(read).join("\n") });
+}
+const script = [...calculatorFiles().map(read), infoScript(), ...["pro-ui.js", "app.js", "fx.js"].map(f => read("src/core/" + f))].join("\n");
+const embed = html => JSON.stringify(html).replace(/<\//g, "<\\/");
+const single = fill(trim(read("src/site/shell.html")), {
+  CSS: trim(read("src/styles/main.css")),
+  APPS: `window.HYDROSIM=${embed(apps.hydrosim)};window.PNEUSIM=${embed(apps.pneusim)};window.ELECTROSIM=${embed(apps.electrosim)};`,
+  SCRIPT: script
+});
+fs.rmSync(DIST, { recursive: true, force: true }); fs.mkdirSync(DIST, { recursive: true });
+fs.writeFileSync(path.join(DIST, "EngSimulator.html"), single);
+buildSite({ single, apps, script, base: process.argv[2] || process.env.SITE_URL, out: path.join(DIST, "site") });

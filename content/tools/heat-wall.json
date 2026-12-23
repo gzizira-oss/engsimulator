@@ -1,0 +1,5 @@
+{
+ "principle": "Heat crosses a wall through layers whose thermal resistances add up.",
+ "formula": "Heat flow = area × temperature difference ÷ total resistance.",
+ "tryThis": "Add insulation and compare the losses."
+}

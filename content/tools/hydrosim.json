@@ -1,0 +1,5 @@
+{
+ "principle": "A hydraulic circuit transmits power with pressurised oil. The pump creates flow, resistance to that flow creates pressure, valves direct it and actuators turn it back into force and motion.",
+ "formula": "Force = pressure × area. Speed = flow ÷ area. Hydraulic power = pressure × flow.",
+ "tryThis": "Load the meter-in and meter-out examples and compare the pressure on both sides of the piston."
+}

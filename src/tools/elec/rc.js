@@ -1,0 +1,6 @@
+TOOLS.push({ id: "rc", cat: "elec", title: "RC Circuit", desc: "Charging and discharging a capacitor.",
+  inputs: [N("U", "Voltage", "V", 12, .1, 1000), N("R", "Resistance", "kΩ", 10, .001, 100000), N("C", "Capacitance", "µF", 100, .000001, 100000)],
+  compute(v) { const tau = v.R * 1000 * v.C * 1e-6, pts = []; for (let i = 0; i <= 400; i++) { const x = 10 * tau * i / 400; pts.push([x, x < 5 * tau ? v.U * (1 - Math.exp(-x / tau)) : v.U * (1 - Math.exp(-5)) * Math.exp(-(x - 5 * tau) / tau)]); }
+    return { tau, pts, out: [["Time constant τ", tau, "s"], ["Voltage after τ (63%)", v.U * (1 - Math.exp(-1)), "V"], ["Time to 99% (≈ 5τ)", 5 * tau, "s"], ["Initial current", v.U / v.R, "mA"], ["Stored energy", .5 * v.C * 1e-6 * v.U ** 2 * 1000, "mJ"], ["Cut-off frequency (filter)", 1 / (2 * PI * tau), "Hz"]] }; },
+  draw(g, v, r, t) { const u = (t % 8) / 8, i = Math.round(u * 400), p = r.pts[i]; D.plot(g, 70, 50, 520, 320, [[r.pts, BLUE, "Capacitor voltage"]], "time (s): charge, then discharge", "V", p[0]);
+    const h = p[1] / v.U * 200; D.rect(g, 660, 300 - h, 80, h, OIL2, null); D.line(g, 650, 300, 750, 300, INK, 6); D.line(g, 650, 90, 750, 90, INK, 6); D.text(g, 700, 340, fmt(p[1], 2) + " V", BLUE, 20); D.text(g, 700, 65, u < .5 ? "Charging" : "Discharging"); } });

@@ -1,0 +1,5 @@
+{
+ "principle": "Fault finding starts from the symptom and tests the most likely and easiest causes first, comparing measured pressure and flow with the design values.",
+ "formula": "Lower or support loads and release stored pressure before opening any line.",
+ "tryThis": "Pick a symptom and follow the checks in order."
+}

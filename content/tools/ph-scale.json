@@ -1,0 +1,5 @@
+{
+ "principle": "pH measures acidity on a logarithmic scale.",
+ "formula": "pH = −log10[H+]. At 25 °C, pH + pOH = 14.",
+ "tryThis": "Dilute an acid ten times and watch the pH rise by one."
+}

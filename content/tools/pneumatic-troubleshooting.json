@@ -1,0 +1,5 @@
+{
+ "principle": "Most pneumatic faults are leaks, contamination, low supply pressure or a missing signal. Working from the supply towards the actuator saves time.",
+ "formula": "Isolate and exhaust the air before disconnecting anything.",
+ "tryThis": "Choose a symptom and compare the likely causes."
+}

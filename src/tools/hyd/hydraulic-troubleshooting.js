@@ -1,0 +1,1 @@
+trouble("hydraulic-troubleshooting", "hyd", "Hydraulic Troubleshooting", HT, "Before working on a circuit: lower or support loads, stop the pump, release stored pressure (including accumulators). Never search for leaks by hand.");

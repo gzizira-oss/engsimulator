@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HydroSim: hydraulic circuit simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>HydroSim <small>· hydraulic circuits</small></h1>
+<button id="run">▶ Simulate</button>
+<select id="example" aria-label="Examples"><option value="">Examples…</option><option value="verin">Double-acting cylinder</option><option value="levage">Lifting with pilot check valve</option><option value="moteur">Motor with flow control</option><option value="meterin">Meter-in speed control</option><option value="meterout">Meter-out speed control</option><option value="regen">Regenerative circuit</option><option value="counterbalance">Counterbalance (overrunning load)</option><option value="sequence">Sequence of two cylinders</option><option value="accumulator">Accumulator and flow meter</option></select>
+<button id="fault">Mystery fault</button><button id="units" title="Readout units">Metric</button><button id="png">PNG</button><button id="csv">CSV</button><button id="import">Open</button><button id="export">Save</button><button id="clear">Clear</button><input type="file" id="file" accept=".json" hidden></header>
+<main><aside id="palette" aria-label="Components"></aside>
+<svg id="board" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid meet"><g id="lines"></g><g id="comps"></g><path id="ghost"/></svg>
+<aside id="side"><div id="props"></div><hr><div id="warn"></div><div id="values"></div><canvas id="chart" width="250" height="100"></canvas><hr>
+<p class="hint"><b>Connect:</b> click one port then another, or drag between them. Several lines on one port form a tee.<br><b>Delete:</b> select, then press Delete.<br><span style="color:var(--red)">■</span> pressure &gt; 10 bar <span style="color:var(--blue)">■</span> low pressure</p>
+<p class="hint">Simplified learning model (linear pressure drops, no leakage or temperature). Do not use it to validate a real installation.</p></aside></main>
+<script>{{SCRIPT}}</script></body></html>

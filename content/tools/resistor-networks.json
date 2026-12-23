@@ -1,0 +1,5 @@
+{
+ "principle": "Series resistors add up, while parallel resistors share the current.",
+ "formula": "Series: R = R1 + R2. Parallel: 1/R = 1/R1 + 1/R2.",
+ "tryThis": "Put a very large resistor in parallel and see how little it changes."
+}

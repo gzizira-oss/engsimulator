@@ -1,0 +1,5 @@
+{
+ "principle": "Pneumatic circuits use compressed air to move cylinders. Directional valves switch the supply and exhaust paths, and logic valves combine signals without any electricity.",
+ "formula": "Sequences are described as A+ B+ A- B-, where + means a cylinder extends and - means it retracts.",
+ "tryThis": "Open the sequence example and follow which limit valve starts each step on the displacement diagram."
+}

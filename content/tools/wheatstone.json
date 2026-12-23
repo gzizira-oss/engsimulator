@@ -1,0 +1,5 @@
+{
+ "principle": "A Wheatstone bridge measures small resistance changes, for example from strain gauges.",
+ "formula": "The bridge is balanced when R1 ÷ R2 = R3 ÷ R4.",
+ "tryThis": "Change one resistor slightly and read the output voltage."
+}

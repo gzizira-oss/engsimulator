@@ -1,0 +1,5 @@
+{
+ "principle": "A loaded beam bends. The bending moment sets the stress and the stiffness EI sets the deflection.",
+ "formula": "Stress = M ÷ W. Deflection of a central point load on two supports = F L³ ÷ (48 E I).",
+ "tryThis": "Double the span and note that deflection grows eight times."
+}

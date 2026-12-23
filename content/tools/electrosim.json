@@ -1,0 +1,5 @@
+{
+ "principle": "In electro-pneumatics, sensors, buttons and relays form an electrical circuit that energises solenoid valves. The air does the work while the electrical circuit decides the order.",
+ "formula": "A rung is true when its parallel branches and series contacts let current reach the coil. A latch puts a relay contact in parallel with the start button.",
+ "tryThis": "Run the cascade example, then find why A+ B+ B- A- needs a relay to avoid overlapping signals."
+}

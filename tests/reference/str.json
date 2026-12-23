@@ -1,0 +1,13 @@
+[
+ {"tool":"stress-strain","set":{},"output":"Stress","expected":176.8,"source":"author hand calculation"},
+ {"tool":"stress-strain","set":{},"output":"Elongation","expected":0.0842,"source":"author hand calculation"},
+ {"tool":"torsion","set":{},"output":"Torque","expected":98.79,"source":"author hand calculation"},
+ {"tool":"torsion","set":{},"output":"Maximum shear stress","expected":11.73,"source":"author hand calculation"},
+ {"tool":"pressure-vessel","set":{},"output":"Hoop stress","expected":66.67,"source":"author hand calculation"},
+ {"tool":"helical-spring","set":{},"output":"Spring rate","expected":9.888,"source":"author hand calculation"},
+ {"tool":"bearing-life","set":{},"output":"L10 life","expected":259.1,"source":"author hand calculation"},
+ {"tool":"bearing-life","set":{},"output":"L10 life in hours","expected":2978,"source":"author hand calculation"},
+ {"tool":"fillet-weld","set":{},"output":"Shear stress","expected":83.33,"source":"author hand calculation"},
+ {"tool":"section-properties","set":{},"output":"Second moment of area Ix","expected":1152,"source":"author hand calculation"},
+ {"tool":"thermal-expansion","set":{},"output":"Change in length","expected":7.2,"source":"author hand calculation"}
+]

@@ -1,0 +1,5 @@
+{
+ "principle": "The rotor of an induction motor turns slightly slower than the rotating magnetic field. That slip is what produces torque.",
+ "formula": "Synchronous speed = 120 × frequency ÷ poles.",
+ "tryThis": "Change the supply frequency as a variable speed drive would."
+}

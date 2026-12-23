@@ -1,0 +1,5 @@
+{
+ "principle": "A fillet weld is checked on its throat, the smallest section of the triangle.",
+ "formula": "Shear stress = force ÷ (throat × length × number of welds).",
+ "tryThis": "Find the shortest weld that stays within the allowable stress."
+}

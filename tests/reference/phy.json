@@ -1,0 +1,11 @@
+[
+ {"tool":"thin-lens","set":{},"output":"Image distance","expected":16.67,"source":"author hand calculation"},
+ {"tool":"refraction","set":{},"output":"Refraction angle","expected":48.59,"source":"author hand calculation"},
+ {"tool":"doppler","set":{},"output":"Frequency heard in front","expected":482.2,"source":"author hand calculation"},
+ {"tool":"standing-waves","set":{},"output":"Frequency","expected":321.8,"source":"author hand calculation"},
+ {"tool":"half-life","set":{},"output":"Remaining","expected":250,"source":"author hand calculation"},
+ {"tool":"ph-scale","set":{},"output":"pH at 25 °C","expected":2,"source":"author hand calculation"},
+ {"tool":"collision","set":{},"output":"Velocity 1 after","expected":-2.667,"source":"author hand calculation"},
+ {"tool":"collision","set":{},"output":"Velocity 2 after","expected":2.333,"source":"author hand calculation"},
+ {"tool":"buoyancy","set":{},"output":"Submerged part","expected":60,"source":"author hand calculation"}
+]

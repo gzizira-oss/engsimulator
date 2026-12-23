@@ -1,0 +1,100 @@
+const fs = require("fs"), path = require("path");
+const { ROOT, read, load } = require("../lib/sources");
+
+module.exports = function buildSite({ single, apps, script, base, out }) {
+const BASE = (base || "https://www.example.com").replace(/\/+$/, ""), OUT = out, DATE = new Date().toISOString().slice(0, 10);
+if (!base) console.warn("WARNING: no domain given. Do not publish: pages point to www.example.com.");
+const LEGAL = JSON.parse(read("content/legal.json"));
+const { TOOLS, CATS, ALL, ICONS, BLURB, INFO, defaults, fmt } = load();
+const css = single.split("<style>")[1].split("</style>")[0], logo = single.match(/<a class="brand" href="#">(<svg.*?<\/svg>)/)[1];
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const SLUGS = {}; ALL().forEach(x => SLUGS[x.id] = slug(x.title)); Object.keys(CATS).forEach(c => SLUGS["cat-" + c] = slug(CATS[c]) + "-simulators"); SLUGS.library = "all-simulators";
+if (new Set(Object.values(SLUGS)).size !== Object.keys(SLUGS).length) throw new Error("duplicate page name");
+const file = id => SLUGS[id] + ".html", url = id => BASE + "/" + (id ? file(id) : "");
+const icon = c => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[c]}</svg>`;
+const card = x => `<a class="card" href="${file(x.id)}"><canvas class="thumb" data-t="${x.id}" width="400" height="210" aria-hidden="true"></canvas><span class="body"><b>${esc(x.title)}</b><span>${esc(x.desc)}</span><em>Simulate →</em></span></a>`;
+const inCat = c => ALL().filter(x => x.cat === c);
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const crumbsLd = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+function page({ name, title, desc, canonical, body, json, tool, app, root }) {
+  const r = root || "";
+  fs.writeFileSync(path.join(OUT, name), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${canonical ? `<link rel="canonical" href="${canonical}">` : '<meta name="robots" content="noindex">'}
+<meta property="og:type" content="website"><meta property="og:site_name" content="EngSimulator"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${canonical ? `<meta property="og:url" content="${canonical}">` : ""}<meta property="og:image" content="${BASE}/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05060f"><link rel="manifest" href="${r}manifest.webmanifest"><link rel="apple-touch-icon" href="${r}assets/icon-192.png"><link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${r}assets/style.css">${(json || []).map(ld).join("")}</head><body>
+<canvas id="space" aria-hidden="true"></canvas><a id="skip" href="#content">Skip to content</a><header class="top"><div><a class="brand" href="${r}index.html">${logo}EngSimulator</a><nav><a href="${r}${file("library")}">Library</a></nav></div></header>
+<main id="content" tabindex="-1">${body}</main>
+<footer><div><p><b>EngSimulator</b>Your inputs stay in your browser.</p><p><b>Explore</b><a href="${r}index.html">Home</a><a href="${r}${file("library")}">All simulators</a></p><p><b>Information</b>${LEGAL.map(([n, t]) => `<a href="${r}${n}.html">${t.replace(" EngSimulator", "")}</a>`).join("")}</p><p><b>Subjects</b>${Object.keys(CATS).map(c => `<a href="${r}${file("cat-" + c)}">${esc(CATS[c])}</a>`).join("")}</p></div></footer>
+<script>window.SLUGS=${JSON.stringify(SLUGS)};window.PAGE=${JSON.stringify(tool || null)};window.APPID=${JSON.stringify(app || null)};</script><script src="${r}assets/app.js"></script></body></html>`);
+}
+fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, "assets"), { recursive: true }); fs.mkdirSync(path.join(OUT, "apps"));
+fs.writeFileSync(path.join(OUT, "assets/style.css"), css + "\n.about h3{margin-top:22px}.about table{margin:8px 0}.tool-about{max-width:860px}");
+fs.writeFileSync(path.join(OUT, "assets/app.js"), script);
+fs.writeFileSync(path.join(OUT, "assets/favicon.svg"), logo.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
+for (const [id, html] of Object.entries(apps)) fs.writeFileSync(path.join(OUT, "apps", id + ".html"), html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">'));
+
+for (const x of ALL()) {
+  const tool = TOOLS.find(t => t.id === x.id), info = INFO[x.id]; if (!info) throw new Error("no text for " + x.id);
+  let pre = "", ref = "";
+  if (tool) {
+    const v = defaults(tool), res = tool.compute(v);
+    pre = `<table>${(res.out || []).map(([l, val, u]) => `<tr><th>${esc(l)}</th><td>${esc(typeof val === "number" ? fmt(val) : val)} ${esc(u || "")}</td></tr>`).join("")}</table><noscript><p>Enable JavaScript to use the interactive simulator.</p></noscript>`;
+    const nums = tool.inputs.filter(i => !i.opts);
+    if (nums.length) ref = `<h3>Inputs you can change</h3><ul>${nums.map(i => `<li>${esc(i.label)}${i.unit ? ` (${esc(i.unit)})` : ""}, from ${fmt(i.min)} to ${fmt(i.max)}</li>`).join("")}</ul>`;
+  } else pre = `<p><a href="apps/${x.id}.html">Open the builder full screen</a></p><iframe src="apps/${x.id}.html" title="${esc(x.title)}" allow="downloads"></iframe>`;
+  const related = inCat(x.cat).filter(y => y.id !== x.id), at = inCat(x.cat).findIndex(y => y.id === x.id), rel = [0, 1, 2].map(i => related[(at + i) % related.length]);
+  let title = `${x.title} – Free Online Simulator | EngSimulator`; if (title.length > 62) title = `${x.title} – Free Online Simulator`;
+  let desc = `${x.desc} Free interactive simulator that runs in your browser, no sign-up.`; if (desc.length > 160) desc = x.desc;
+  page({ name: file(x.id), title, desc, canonical: url(x.id), tool: tool ? x.id : null, app: tool ? null : x.id,
+    json: [{ "@context": "https://schema.org", "@type": "WebApplication", name: x.title + " Simulator", url: url(x.id), description: x.desc, applicationCategory: "EducationalApplication", operatingSystem: "Any", inLanguage: "en", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }, crumbsLd([["Home", url()], [CATS[x.cat], url("cat-" + x.cat)], [x.title, url(x.id)]])],
+    body: `<nav class="crumbs"><a href="index.html">Home</a> / <a href="${file("cat-" + x.cat)}">${esc(CATS[x.cat])}</a> / ${esc(x.title)}</nav><h1 class="tt">${esc(x.title)}</h1><p class="desc">${esc(x.desc)}</p><div id="toolroot">${pre}</div>
+<section class="about tool-about"><h2>How it works</h2><p>${esc(info[0])}</p><h3>Key relation</h3><p>${esc(info[1])}</p><h3>Try this</h3><p>${esc(info[2])}</p>${ref}<p><small>Simplified model for learning. Check manufacturer data and applicable standards before designing real equipment.</small></p></section>
+<section class="cat"><div class="head"><h2>Related simulators</h2></div><div class="grid">${rel.map(card).join("")}</div></section>` });
+}
+const list = (c, carousel) => `<section class="cat" aria-labelledby="h-${c}"><div class="head"><h2 id="h-${c}">${icon(c)}${esc(CATS[c])}</h2><a href="${file("cat-" + c)}">View all ${inCat(c).length} →</a></div>${carousel ? `<div class="carousel"><button class="arrow prev" type="button" aria-label="Scroll left">‹</button><div class="track">${inCat(c).map(card).join("")}</div><button class="arrow next" type="button" aria-label="Scroll right">›</button></div>` : `<div class="grid">${inCat(c).map(card).join("")}</div>`}</section>`;
+for (const c of Object.keys(CATS)) page({ name: file("cat-" + c), title: `${CATS[c]} Simulators – Free Online | EngSimulator`, desc: `${inCat(c).length} free ${CATS[c].toLowerCase()} simulators. ${BLURB[c]} Runs in your browser, no sign-up.`, canonical: url("cat-" + c),
+  json: [crumbsLd([["Home", url()], [CATS[c], url("cat-" + c)]])],
+  body: `<nav class="crumbs"><a href="index.html">Home</a> / ${esc(CATS[c])}</nav><h1 class="tt">${esc(CATS[c])} simulators</h1><p class="desc">${esc(BLURB[c])} Change the values and watch the drawing and results update.</p>${list(c)}<section class="about"><h2>What you can explore</h2><ul>${inCat(c).map(x => `<li><a href="${file(x.id)}">${esc(x.title)}</a>: ${esc(INFO[x.id][0])}</li>`).join("")}</ul></section>` });
+page({ name: file("library"), title: `All ${ALL().length} Engineering Simulators | EngSimulator`, desc: "The complete list of EngSimulator tools: hydraulics, pneumatics, mechanics, strength of materials, electronics, physics and measurement.", canonical: url("library"),
+  body: `<nav class="crumbs"><a href="index.html">Home</a> / Library</nav><h1 class="tt">All simulators</h1>${Object.keys(CATS).map(c => list(c)).join("")}` });
+page({ name: "index.html", title: "EngSimulator – Free Online Engineering Simulators", desc: `${ALL().length} free interactive simulators for hydraulics, pneumatics, mechanics, electronics and physics. Learn by changing values. No sign-up.`, canonical: url(),
+  json: [{ "@context": "https://schema.org", "@type": "WebSite", name: "EngSimulator", url: url(), inLanguage: "en" }],
+  body: `<div id="home"><section class="hero"><div class="holo">${logo}</div><h1>Eng<i>Simulator</i></h1><p>Free online engineering simulators for technical training.</p>
+<div class="search"><input id="q" type="search" placeholder="Search simulators…" aria-label="Search simulators"><button id="clear" type="button" aria-label="Clear search" hidden>✕</button></div><div class="facts">${ALL().length} SIMULATORS · ${Object.keys(CATS).length} SUBJECTS · NO SIGN-UP</div></section>
+<div id="results" hidden></div><div id="browse">${Object.keys(CATS).map(c => list(c, true)).join("")}
+<div class="head"><h2>Explore by category</h2></div><div class="tiles">${Object.keys(CATS).map(c => `<a class="tile" href="${file("cat-" + c)}">${icon(c)}<b>${esc(CATS[c])}</b><span>${esc(BLURB[c])}</span><small>${inCat(c).length} simulators</small></a>`).join("")}</div>
+<section class="about"><h2>Learn by changing the numbers</h2><p>Each simulator shows what happens when you change a dimension, a pressure or a component value: the drawing moves and the results update at once. Use it to understand a principle, check a hand calculation or prepare a lesson.</p><p>Start with the <a href="${file("hydrosim")}">hydraulic circuit builder</a>, the <a href="${file("pneusim")}">pneumatic circuit builder</a> or the <a href="${file("electrosim")}">electro-pneumatic builder</a>.</p></section></div></div>` });
+page({ name: "404.html", title: "Page not found | EngSimulator", desc: "This page does not exist.", root: "/", body: `<h1 class="tt">Page not found</h1><p class="desc"><a href="/index.html">Go to the home page</a></p>` });
+for (const [n, t, d, parts] of LEGAL) page({ name: n + ".html", title: n === "about" ? t : `${t} | EngSimulator`, desc: d, canonical: `${BASE}/${n}.html`, body: `<nav class="crumbs"><a href="index.html">Home</a> / ${esc(t)}</nav><h1 class="tt">${esc(t)}</h1><section class="about tool-about">${parts.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join("")}</section>` });
+const urls = [...LEGAL.map(([n]) => `${BASE}/${n}.html`), url(), url("library"), ...Object.keys(CATS).map(c => url("cat-" + c)), ...ALL().map(x => url(x.id))];
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u}</loc><lastmod>${DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, "README-FR.txt"), `EngSimulator - mise en ligne
+
+Domaine utilisé dans ces fichiers : ${BASE}
+NE PAS publier tant que ce domaine n'est pas le vôtre : il est écrit dans chaque page, le sitemap et robots.txt.
+
+1. Acheter un nom de domaine.
+2. Me donner ce domaine pour que je régénère le site avec la bonne adresse.
+3. Héberger le contenu de ce dossier sur un hébergeur de sites statiques (Netlify, Cloudflare Pages, ou un hébergement classique), à la racine du domaine, en HTTPS.
+4. Créer la propriété dans Google Search Console et Bing Webmaster Tools, puis soumettre ${BASE}/sitemap.xml.
+5. Obtenir de vrais liens entrants : écoles, centres de formation, forums techniques, vidéos de démonstration.
+6. Suivre dans Search Console les requêtes qui affichent le site, puis enrichir les pages concernées.
+
+Aucun réglage ne garantit une position sur Google. L'indexation peut prendre de quelques jours à plusieurs semaines.
+`);
+fs.copyFileSync(path.join(ROOT, "assets/share.png"), path.join(OUT, "assets/share.png"));
+for (const s of [192, 512]) fs.copyFileSync(path.join(ROOT, `assets/icon-${s}.png`), path.join(OUT, `assets/icon-${s}.png`));
+fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({ name: "EngSimulator", short_name: "EngSimulator", description: "Interactive engineering simulators", start_url: "index.html", scope: "./", display: "standalone", background_color: "#05060f", theme_color: "#05060f", icons: [192, 512].map(s => ({ src: `assets/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any maskable" })) }, null, 1));
+const all = []; (function walk(d) { fs.readdirSync(path.join(OUT, d), { withFileTypes: true }).forEach(e => e.isDirectory() ? walk(d + e.name + "/") : all.push(d + e.name)); })("");
+const cached = all.filter(f => !/^(404\.html|sitemap\.xml|robots\.txt|README-FR\.txt|assets\/share\.png)$/.test(f)).sort();
+const version = require("crypto").createHash("sha1").update(cached.map(f => fs.readFileSync(path.join(OUT, f))).join("")).digest("hex").slice(0, 10);
+// network first so updates show at once; the cache only serves when offline
+fs.writeFileSync(path.join(OUT, "sw.js"), `const C="engsim-${version}",F=${JSON.stringify(cached)};
+self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("engsim-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(u.pathname.endsWith("/")?caches.match("index.html"):Response.error()))))});
+`);
+console.log(urls.length + " pages in sitemap, base " + BASE);
+};

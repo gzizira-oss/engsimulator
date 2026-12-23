@@ -1,0 +1,5 @@
+{
+ "principle": "A long or thin cable loses voltage and heats up.",
+ "formula": "Drop = 2 × ρ L I ÷ A for single phase, √3 × ρ L I ÷ A for three phase.",
+ "tryThis": "Increase the length until the drop passes 3 %, then raise the cross-section."
+}

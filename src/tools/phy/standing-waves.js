@@ -1,0 +1,4 @@
+add("standing-waves", "phy", "Standing Waves on a String", "Harmonics of a stretched string from tension, length and mass.",
+  [N("L", "String length", "m", .65, .05, 20), N("T", "Tension", "N", 70, .1, 10000), N("mu", "Mass per length", "g/m", .4, .05, 200), S("n", "Harmonic", [1, 2, 3, 4, 5, 6].map(x => [x, "Harmonic " + x]))],
+  v => { const c = Math.sqrt(v.T / (v.mu / 1000)), f = v.n * c / (2 * v.L); return { f, out: [["Wave speed", c, "m/s"], ["Frequency", f, "Hz"], ["Fundamental", f / v.n, "Hz"], ["Wavelength", 2 * v.L / v.n, "m"], ["Number of nodes", v.n + 1, ""]] }; },
+  (g, v, r, t) => { const u = Math.cos(t * (3 + v.n)); [[u, BLUE, 4], [1, STEEL, 1], [-1, STEEL, 1]].forEach(([k, c, w]) => { const p = []; for (let i = 0; i <= 200; i++) p.push([80 + i * 3.2, 210 + 110 * k * Math.sin(v.n * PI * i / 200)]); D.poly(g, p, c, w); }); for (let i = 0; i <= v.n; i++) D.circle(g, 80 + 640 * i / v.n, 210, 7, GOLD, null); big(g, fmt(r.f) + " Hz"); });

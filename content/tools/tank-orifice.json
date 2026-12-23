@@ -1,0 +1,5 @@
+{
+ "principle": "Liquid leaves a hole in a tank faster when the level above it is higher.",
+ "formula": "v = √(2 g h), reduced by a discharge coefficient.",
+ "tryThis": "Compare the flow with the tank full and nearly empty."
+}

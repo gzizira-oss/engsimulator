@@ -1,0 +1,5 @@
+{
+ "principle": "A two-stage pump gives a press a fast approach at low pressure and a slow, powerful pressing stroke, which keeps the motor small.",
+ "formula": "Force = pressure × piston area. Time = stroke × area ÷ flow.",
+ "tryThis": "Compare the motor power with and without the two-stage arrangement."
+}

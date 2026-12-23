@@ -1,0 +1,5 @@
+{
+ "principle": "A double-acting cylinder is powered in both directions. The rod takes up part of one side, so retraction has less force but more speed than extension.",
+ "formula": "Extension force = pressure × bore area. Retraction force = pressure × (bore area − rod area).",
+ "tryThis": "Increase the rod diameter and watch force and speed differ more between the two strokes."
+}

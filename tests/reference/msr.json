@@ -1,0 +1,8 @@
+[
+ {"tool":"vernier","set":{},"output":"Total reading","expected":"23.46","source":"author hand calculation"},
+ {"tool":"vernier","set":{},"output":"Coinciding vernier line","expected":23,"source":"author hand calculation"},
+ {"tool":"micrometer","set":{},"output":"Total reading","expected":"7.83","source":"author hand calculation"},
+ {"tool":"micrometer","set":{},"output":"Thimble division","expected":33,"source":"author hand calculation"},
+ {"tool":"cutting-speed","set":{},"output":"Spindle speed","expected":2387,"source":"author hand calculation"},
+ {"tool":"sheet-bending","set":{},"output":"Flat blank length","expected":85.977,"tolerance":0.001,"source":"author hand calculation"}
+]

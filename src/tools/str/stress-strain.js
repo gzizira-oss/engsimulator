@@ -1,0 +1,8 @@
+add("stress-strain", "str", "Tensile Test (Stress-Strain)", "Load a steel bar and follow it from elastic stretch to yield and fracture.",
+  [S("m", "Material", [["s235", "S235 structural steel"], ["s355", "S355 structural steel"], ["al", "Aluminium 6061-T6"]]), N("F", "Tensile force", "kN", 20, 0, 1000), N("d", "Bar diameter", "mm", 12, 2, 100), N("L", "Gauge length", "mm", 100, 10, 2000)],
+  v => { const M = { s235: [210000, 235, 360, .25], s355: [210000, 355, 490, .22], al: [69000, 276, 310, .12] }[v.m], [E, fy, fu, eu] = M, A = PI * v.d * v.d / 4, s = v.F * 1000 / A, ey = fy / E;
+    const state = s <= fy ? "Elastic" : s <= fu ? "Plastic (permanent set)" : "Fracture";
+    const eps = s <= fy ? s / E : s <= fu ? ey + (eu - ey) * ((s - fy) / (fu - fy)) ** 2 : eu;
+    const pts = [[0, 0], [ey * 100, fy]]; for (let i = 1; i <= 30; i++) pts.push([(ey + (eu - ey) * i / 30) * 100, fy + (fu - fy) * Math.sqrt(i / 30)]);
+    return { pts, s, eps, state, out: [["Stress", s, "MPa"], ["Strain", eps * 100, "%"], ["Elongation", eps * v.L, "mm"], ["State", state, ""], ["Force at yield", fy * A / 1000, "kN"], ["Safety factor on yield", s ? fy / s : Infinity, ""]] , warn: s > fy ? "Stress is above yield. Plastic strain here follows a simplified curve." : "" }; },
+  (g, v, r, t) => { D.plot(g, 70, 50, 420, 300, [[r.pts, BLUE]], "strain (%)", "stress (MPa)", r.eps * 100); const k = Math.min(1, t / 2), ext = 40 * Math.sqrt(r.eps / .25) * k; D.rect(g, 610, 40, 80, 40, STEEL); D.rect(g, 636, 80, 28, 200 + ext, r.state === "Elastic" ? OIL2 : OIL, r.state === "Elastic" ? BLUE : RED); D.rect(g, 610, 280 + ext, 80, 40, STEEL); D.arrow(g, 650, 325 + ext, 650, 385, RED, 5); D.text(g, 720, 190, r.state.split(" ")[0], INK, 16); });

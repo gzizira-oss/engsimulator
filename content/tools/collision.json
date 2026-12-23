@@ -1,0 +1,5 @@
+{
+ "principle": "Momentum is conserved in every collision; kinetic energy only in an elastic one.",
+ "formula": "m1u1 + m2u2 = m1v1 + m2v2.",
+ "tryThis": "Set restitution to zero and see the carts stick together."
+}

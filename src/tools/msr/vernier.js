@@ -1,0 +1,6 @@
+TOOLS.push({ id: "vernier", cat: "msr", title: "Vernier Caliper", desc: "Read a 0.02 mm vernier caliper and check your reading.",
+  inputs: [N("x", "Jaw opening", "mm", 23.46, 0, 150)],
+  compute(v) { const n = Math.round(v.x / .02), r = n * .02, main = Math.floor(n / 50), div = n % 50; return { r, main, div, out: [["Main scale reading", main, "mm"], ["Coinciding vernier line", div, ""], ["Vernier part (line × 0.02)", (div * .02).toFixed(2), "mm"], ["Total reading", r.toFixed(2), "mm"]] }; },
+  draw(g, v, r) { const k = 13, X = m => 60 + (m - r.r + 3) * k; D.rect(g, 0, 70, 800, 100, "#151c36", STEEL); for (let m = Math.max(0, Math.floor(r.r) - 3); m <= r.r + 55; m++) { const x = X(m); if (x > 795) break; tick(g, x, 170 - (m % 10 ? m % 5 ? 14 : 22 : 32), m % 10 ? m % 5 ? 14 : 22 : 32); if (m % 10 === 0) D.text(g, x, 125, m, INK, 15); }
+    D.rect(g, X(r.r) - 12, 171, 49 * k + 24, 85, "#102c3d", BLUE); for (let i = 0; i <= 50; i++) { const x = X(r.r + i * .98), hit = i === r.div; tick(g, x, 172, i % 5 ? 14 : 24, hit ? GOLD : BLUE); if (i % 5 === 0) D.text(g, x, 215, i / 5, BLUE, 13); if (hit) { D.line(g, x, 140, x, 205, GOLD, 3); D.text(g, x, 275, "line " + i, GOLD, 14); } }
+    D.text(g, 400, 340, r.r.toFixed(2) + " mm", INK, 44); D.text(g, 400, 40, "Main scale (mm) above, vernier (50 divisions) below", MUTED); } });

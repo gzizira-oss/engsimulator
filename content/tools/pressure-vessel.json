@@ -1,0 +1,5 @@
+{
+ "principle": "In a thin cylinder under pressure the hoop stress is twice the axial stress, which is why pipes split lengthwise.",
+ "formula": "Hoop stress = p D ÷ (2 e).",
+ "tryThis": "Halve the wall thickness and check the safety factor."
+}

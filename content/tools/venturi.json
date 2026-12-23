@@ -1,0 +1,5 @@
+{
+ "principle": "Where a pipe narrows the fluid speeds up and its pressure falls. This is used to measure flow.",
+ "formula": "Bernoulli: p + ½ρv² is constant along a horizontal streamline.",
+ "tryThis": "Narrow the throat and watch the pressure difference."
+}

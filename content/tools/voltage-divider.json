@@ -1,0 +1,5 @@
+{
+ "principle": "Two resistors in series share the supply voltage in proportion to their resistance. A load changes the result.",
+ "formula": "Vout = Vin × R2 ÷ (R1 + R2).",
+ "tryThis": "Add a small load resistance and watch the output sag."
+}

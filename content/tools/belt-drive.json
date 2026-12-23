@@ -1,0 +1,5 @@
+{
+ "principle": "A belt transfers power between pulleys. Friction and wrap angle limit the tension ratio before slipping.",
+ "formula": "Speed ratio = diameter ratio. Capstan relation: T1 ÷ T2 = e^(μθ).",
+ "tryThis": "Move the pulleys closer and check the wrap angle on the small one."
+}
