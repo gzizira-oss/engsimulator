@@ -6,7 +6,7 @@ Une phase est terminée quand son critère est rempli, pas à une date.
 - [x] Un fichier par outil, construction en une commande
 - [x] Tests automatiques et contrôle dans le navigateur
 - [x] Registre de vérification
-- [ ] Dépôt sur GitHub et intégration continue active
+- [x] Dépôt sur GitHub et intégration continue active
 
 ## Phase 2 : fiabilité (hydraulique et pneumatique d'abord)
 - [ ] Une source publiée pour chaque outil (niveau A)
