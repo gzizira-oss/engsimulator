@@ -1,0 +1,7 @@
+[
+ {"tool": "frl", "set": {"Q": 1400, "m": 0, "f": 40}, "output": "Catalogue nominal flow", "expected": 1400, "source": "catalogue: Festo LFR/LFRS filter regulators, D series", "url": "https://media.festo.com/media/203255_documentation.pdf"},
+ {"tool": "frl", "set": {"Q": 1400, "m": 0, "f": 40}, "output": "Port size", "expected": "G1/4", "source": "catalogue: Festo LFR/LFRS filter regulators, D series", "url": "https://media.festo.com/media/203255_documentation.pdf"},
+ {"tool": "frl", "set": {"Q": 1200, "m": 0, "f": 5}, "output": "Catalogue nominal flow", "expected": 1200, "source": "catalogue: Festo LFR/LFRS filter regulators, D series", "url": "https://media.festo.com/media/203255_documentation.pdf"},
+ {"tool": "frl", "set": {"Q": 10000, "m": 0, "f": 40}, "output": "Port size", "expected": "G1", "source": "catalogue: Festo LFR/LFRS filter regulators, D series", "url": "https://media.festo.com/media/203255_documentation.pdf"},
+ {"tool": "frl", "set": {"Q": 7600, "m": 0, "f": 5}, "output": "Port size", "expected": "G3/4", "source": "catalogue: Festo LFR/LFRS filter regulators, D series", "url": "https://media.festo.com/media/203255_documentation.pdf"}
+]

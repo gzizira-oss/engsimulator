@@ -2,7 +2,8 @@ const list = a => "<ol class='causes'>" + a.map(([c, h]) => `<li><b>${c}</b><spa
 
 const DASH = [[-4, 6.4], [-6, 9.5], [-8, 12.7], [-10, 15.9], [-12, 19], [-16, 25.4], [-20, 31.8], [-24, 38.1], [-32, 50.8]];
 
-const PORTS = [["G1/8", 500], ["G1/4", 1500], ["G3/8", 3000], ["G1/2", 5000], ["G3/4", 9000], ["G1", 15000]];
+// Festo LFR filter regulators, D series, 0.5-12 bar: [series, port, qnN with 40 µm, qnN with 5 µm] in L/min
+const PORTS = [["Mini", "G1/8", 750, 650], ["Mini", "G1/4", 1400, 1200], ["Mini", "G3/8", 1600, 1350], ["Midi", "G1/4", 2000, 1600], ["Midi", "G3/8", 3100, 2400], ["Midi", "G1/2", 3400, 2600], ["Midi", "G3/4", 3400, 2600], ["Maxi", "G1/2", 9400, 7500], ["Maxi", "G3/4", 9700, 7600], ["Maxi", "G1", 10000, 8000]];
 
 const dumpGeo = (v, th) => { const c = Math.cos(th), s = Math.sin(th), rot = (x, y) => [x * c - y * s, x * s + y * c], P = rot(v.a, 0), C = rot(v.c, v.h), B = [v.bx, -v.by], dx = P[0] - B[0], dy = P[1] - B[1], L = Math.hypot(dx, dy), arm = (P[0] * dy - P[1] * dx) / L; return { P, C, B, L, F: v.m * 9.81 * Math.max(0, C[0]) / arm, arm }; };
 

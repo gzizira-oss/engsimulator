@@ -34,7 +34,7 @@ No tool may be presented as validated before it reaches level A and a specialist
 |---|---|---|
 | Pneumatic Cylinder | A | 3 |
 | Compressor and Air Receiver | A | 2 |
-| FRL Unit Sizing | C | 2 |
+| FRL Unit Sizing | A | 7 |
 | Pneumatic Troubleshooting | none | 0 |
 
 ## Mechanics
@@ -123,15 +123,16 @@ No tool may be presented as validated before it reaches level A and a specialist
 
 ## Totals
 
-- A: 11
+- A: 12
 - B: 4
-- C: 55
+- C: 54
 - none: 2
 
 The three circuit builders have behaviour tests in `tests/apps.test.js`. Their physics has not been compared with real equipment.
 
 ## Published sources used
 
+- [Festo LFR/LFRS filter regulators, D series](https://media.festo.com/media/203255_documentation.pdf)
 - [NPTEL Lecture 13, example 1.5](https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%202/Lecture%2013.pdf)
 - [NPTEL Lecture 13, example 1.8](https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%202/Lecture%2013.pdf)
 - [NPTEL Lecture 13, example 1.14](https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%202/Lecture%2013.pdf)
@@ -160,7 +161,8 @@ The three circuit builders have behaviour tests in `tests/apps.test.js`. Their p
 - Pneumatic cylinder: the source ignores the rod, so the case uses the smallest rod the tool accepts.
 - Accumulator: the lecture uses its pressures directly in the gas law; the cases subtract 1.013 bar because the tool expects gauge pressures. Only isothermal examples are used.
 - Brake: only the line pressure is compared. The article rounds piston areas, and its clamp force does not match its own inputs, so clamp force and torque are not covered.
-- Hose sizing and FRL sizing: no usable published example found. The FRL port capacities in the tool are unsourced typical values and need a manufacturer catalogue.
+- Hose sizing: no usable published example found.
+- FRL: capacities are the standard nominal flow of Festo LFR filter regulators (0.5-12 bar, 40 and 5 um), read 2026-12-24 through automated extraction. The level A cases only check that the table was copied and selected correctly. The page does not state the output pressure or pressure drop of these values, lubricators are not covered, and the flows are standard litres (DIN 1343), about 7 % different from free air at 20 °C.
 - Unit converter (NIST SP 811 Appendix B.9, read 2026-12-24 through automated extraction): psi, US gallon, inch, horsepower (mechanical and metric), pound-force and pound-force foot factors agree within 1e-6. bar, atm and kgf/cm² factors have no test case.
 - Dump truck and excavator: no published example used. Checked by virtual work, which tests the equilibrium of the simplified geometry only, not arm weights or how well the geometry matches a real machine.
 - Hose sizing: surpluscenter article not readable; Kramp gives velocity ranges only (suction 0.6-1.25 m/s, pressure 2.5-4.5 m/s), no worked example.
