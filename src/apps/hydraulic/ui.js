@@ -220,7 +220,8 @@ function readouts() {
       const n = DEFS[c.type].name;
       if (c.type === "pump") {
         const p = pressure(c, "P");
-        out.push([`${n}: pressure`, U("bar", p, 1)], ["Hydraulic power", U("kW", p * c.p.q / 600, 2)]);
+        const q = (flows[c.id + ".P"] ?? c.p.q * LPM) / LPM;
+        out.push([`${n}: pressure`, U("bar", p, 1)], ["Delivered flow (L/min)", q.toFixed(1)], ["Hydraulic power", U("kW", p * q / 600, 2)]);
         if (!comps.some(k => k.type === "relief" && net.map[k.id + ".P"] === net.map[c.id + ".P"])) warn.push("No relief valve on the pump outlet.");
       }
       if (c.type === "cyl") {

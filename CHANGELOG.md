@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.0
+- HydroSim: optional pump volumetric efficiency (pump curve), cylinder and motor internal leakage, and oil temperature (ISO VG 46) acting on those leaks. All off by default.
+
 ## 0.9.0
 - FRL sizing now uses Festo LFR catalogue flows. The old unsourced values overstated the large sizes (G1: 15000 L/min against 10000). The 0.01 µm option is removed: no data.
 - Unit converter factors compared with NIST SP 811 (psi, US gallon, inch, horsepower, pound-force).

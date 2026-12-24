@@ -5,7 +5,8 @@ const BAR = 1e5, LPM = 1 / 60000, BULK = 1.4e9, V_LINE = 0.3e-3;
 const G_VALVE = 2e-9, G_LEAK = 1e-15, P_SAFE = 400 * BAR;
 
 const DEFS = {
-  pump:   { name: "Pump", ports: { P: [0, -40] }, w: 70, h: 80, params: { q: ["Flow (L/min)", 30, 0, 300] } },
+  pump:   { name: "Pump", ports: { P: [0, -40] }, w: 70, h: 80, params: { q: ["Flow (L/min)", 30, 0, 300], etav: ["Volumetric efficiency at 200 bar, 40 °C (%)", 100, 50, 100],
+                      temp: ["Oil temperature, whole circuit (°C)", 40, 0, 100] } },
   relief: { name: "Relief valve", ports: { P: [0, -40], T: [0, 40] }, w: 60, h: 80, params: { set: ["Setting (bar)", 150, 5, 350] } },
   tank:   { name: "Tank", ports: { T: [0, -20] }, w: 50, h: 40, params: {} },
   dcv43:  { name: "4/3 directional valve", ports: { A: [-10, -40], B: [10, -40], P: [-10, 40], T: [10, 40] }, w: 150, h: 80,
@@ -13,9 +14,11 @@ const DEFS = {
   dcv42:  { name: "4/2 directional valve", ports: { A: [-10, -40], B: [10, -40], P: [-10, 40], T: [10, 40] }, w: 100, h: 80, params: {} },
   cyl:    { name: "Double-acting cylinder", ports: { A: [-70, 40], B: [70, 40] }, w: 180, h: 80,
             params: { bore: ["Bore (mm)", 63, 16, 320], rod: ["Rod (mm)", 36, 8, 250], stroke: ["Stroke (mm)", 500, 20, 5000],
-                      load: ["Load against extension (kN)", 10, -500, 500], mass: ["Moving mass (kg)", 200, 1, 50000] } },
+                      load: ["Load against extension (kN)", 10, -500, 500], mass: ["Moving mass (kg)", 200, 1, 50000],
+                      leak: ["Piston leakage at 100 bar, 40 °C (L/min)", 0, 0, 20] } },
   motor:  { name: "Hydraulic motor", ports: { A: [0, -40], B: [0, 40] }, w: 70, h: 80,
-            params: { disp: ["Displacement (cm³/rev)", 50, 2, 2000], torque: ["Load torque (N·m)", 40, 0, 5000] } },
+            params: { disp: ["Displacement (cm³/rev)", 50, 2, 2000], torque: ["Load torque (N·m)", 40, 0, 5000],
+            leak: ["Internal leakage at 100 bar, 40 °C (L/min)", 0, 0, 20] } },
   throttle: { name: "Throttle valve", ports: { A: [0, 40], B: [0, -40] }, w: 50, h: 80, params: { open: ["Opening (%)", 30, 0, 100] } },
   owfc:   { name: "One-way flow control", ports: { A: [0, 40], B: [0, -40] }, w: 80, h: 80, params: { open: ["Opening (%)", 25, 0, 100] } },
   check:  { name: "Check valve", ports: { A: [0, 30], B: [0, -30] }, w: 50, h: 60, params: { crack: ["Cracking pressure (bar)", 0.5, 0, 50] } },
@@ -28,6 +31,13 @@ const DEFS = {
   fmeter: { name: "Flow meter", ports: { A: [0, 30], B: [0, -30] }, w: 56, h: 60, params: {} },
   gauge:  { name: "Pressure gauge", ports: { P: [0, 30] }, w: 56, h: 60, params: {} }
 };
+
+/* ISO VG 46 oil: Walther equation (ASTM D341) through 46 cSt at 40 °C and 6.8 cSt at 100 °C */
+function viscosity(tempC) {
+  const w = v => Math.log10(Math.log10(v + 0.7)), t = c => Math.log10(c + 273.15);
+  const B = (w(46) - w(6.8)) / (t(100) - t(40)), A = w(46) + B * t(40);
+  return Math.pow(10, Math.pow(10, A - B * t(tempC))) - 0.7;
+}
 
 function newComp(type, x, y, id) {
   const d = DEFS[type], c = { id, type, x, y, p: {} };
@@ -98,6 +108,8 @@ function step(comps, net, h) {
   const guess = old.slice(), flags = {};
   movers.forEach(c => flags[c.id] = { lim: null, dir: Math.sign(c.type === "cyl" ? 0 : c.s.w), hold: false });
   let x, links;
+  /* les fuites laminaires varient comme l'inverse de la viscosité */
+  const pump = comps.find(c => c.type === "pump"), hot = pump ? viscosity(40) / viscosity(pump.p.temp ?? 40) : 1;
 
   for (let it = 0; it < 25; it++) {
     const M = Array.from({ length: N }, () => new Array(N).fill(0)), r = new Array(N).fill(0);
@@ -135,6 +147,8 @@ function step(comps, net, h) {
         const o = at(c, "P");
         r[o] += c.p.q * LPM * (c.fault ? 0.7 : 1);
         if (c.fault) link(o, -1, 2e-11);
+        const slip = c.p.q * LPM * (1 - (c.p.etav ?? 100) / 100) / (200 * BAR) * hot;
+        if (slip) link(o, -1, slip, 0, c, "P", "drain");
         oneWay(o, -1, P_SAFE);
         oneWay(-1, o, 0.8 * BAR);
       } else if (t === "relief") {
@@ -167,6 +181,9 @@ function step(comps, net, h) {
       } else if (t === "shut") {
         link(at(c, "A"), at(c, "B"), c.open ? 4 * G_VALVE : G_LEAK, 0, c, "A", "B");
       }
+    });
+    comps.forEach(c => {
+      if ((c.type === "cyl" || c.type === "motor") && c.p.leak) link(at(c, "A"), at(c, "B"), c.p.leak * LPM / (100 * BAR) * hot, 0, c, "A", "B");
     });
     /* anti-cavitation : aspiration depuis la bâche sous -0,8 bar */
     for (let i = 0; i < n; i++) if (!fixed[i]) oneWay(-1, i, 0.8 * BAR);
@@ -251,4 +268,4 @@ function step(comps, net, h) {
   });
   return flows;
 }
-if (typeof module !== "undefined") module.exports = { DEFS, newComp, initState, areas, buildNet, step, BAR, LPM };
+if (typeof module !== "undefined") module.exports = { DEFS, newComp, initState, areas, buildNet, step, viscosity, BAR, LPM };

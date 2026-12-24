@@ -57,3 +57,24 @@ test("latching relay holds until stop", () => {
   assert.strictEqual(electro("latch", 4, t => ({ S1: t < .1, S2: t > 2 && t < 2.1 })), "A+ A-");
 });
 test("a dead sensor stops the sequence", () => assert.strictEqual(electro("seq1", 8, start, "A1"), "A+"));
+
+const circuit = (comps, lines, seconds, start = 0) => { comps.forEach(H.initState); comps.forEach(c => { if (c.type === "cyl") c.s.x = start; }); const net = H.buildNet(comps, lines); let flows; for (let i = 0; i < seconds / .002; i++) flows = H.step(comps, net, .002); return { net, flows, bar: k => net.P[net.map[k]] / H.BAR }; };
+const part = (type, id, p = {}) => { const c = H.newComp(type, 0, 0, id); Object.assign(c.p, p); return c; };
+const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not close to ${b}`);
+
+test("oil viscosity passes through the ISO VG 46 points and falls with temperature", () => {
+  near(H.viscosity(40), 46, 1e-6); near(H.viscosity(100), 6.8, 1e-6);
+  assert.ok(H.viscosity(20) > H.viscosity(40) && H.viscosity(60) > H.viscosity(80));
+});
+test("pump curve: delivered flow falls with pressure and with hot oil", () => {
+  const run = p => { const r = circuit([part("pump", "a", p), part("relief", "b"), part("tank", "t")], [["a.P", "b.P"], ["b.T", "t.T"]], 2); return { q: r.flows["a.P"] / H.LPM, p: r.bar("a.P") }; };
+  near(run({}).q, 30, 1e-9);
+  const cold = run({ etav: 90 }), warm = run({ etav: 90, temp: 70 });
+  near(cold.q, 30 - 30 * .1 * cold.p / 200, 1e-6);
+  near(warm.q, 30 - 30 * .1 * warm.p / 200 * H.viscosity(40) / H.viscosity(70), 1e-6);
+});
+test("piston leakage with both ports closed: pressures meet at load / rod area", () => {
+  const r = circuit([part("cyl", "c", { leak: 1, load: 10 })], [], 40, .25);
+  const rod = Math.PI * .036 ** 2 / 4;
+  near(r.bar("c.A"), 10000 / rod / 1e5, 1); near(r.bar("c.B"), 10000 / rod / 1e5, 1);
+});
