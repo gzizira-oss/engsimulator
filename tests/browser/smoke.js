@@ -27,7 +27,11 @@ const DIST = path.join(__dirname, "../../dist"), SITE = path.join(DIST, "site");
     await page.goto(pathToFileURL(path.join(SITE, "apps", app + ".html")).href);
     await page.selectOption("#example", { index: 1 }); await page.click("#run"); await page.waitForTimeout(500);
   }
+  await page.goto(pathToFileURL(path.join(SITE, "apps", "faultlab.html")).href);
+  await page.click("[data-check=drift]");
+  for (const f of ["pump", "relief", "cyl", "dcv43"]) if (await page.isEnabled(`[data-fault=${f}]`)) await page.click(`[data-fault=${f}]`);
+  assert.match(await page.innerText("#result"), /Correct/);
   await browser.close();
   assert.deepStrictEqual(problems, []);
-  console.log(`browser check passed: ${files.length} pages, ${ids.length} tools in the single file, 3 builders`);
+  console.log(`browser check passed: ${files.length} pages, ${ids.length} tools in the single file, 3 builders, 1 exercise app`);
 })().catch(e => { console.error(e.message); process.exit(1); });

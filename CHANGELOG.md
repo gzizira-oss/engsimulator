@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.0
+- Troubleshooting Lab: graded hydraulic fault finding with 4 hidden faults; readings come from the HydroSim engine.
+
 ## 0.10.0
 - HydroSim: optional pump volumetric efficiency (pump curve), cylinder and motor internal leakage, and oil temperature (ISO VG 46) acting on those leaks. All off by default.
 

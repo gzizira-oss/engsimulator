@@ -3,8 +3,9 @@ let cur = null, vals = {}, res = null, t0 = 0, paused = false, tp = 0;
 const HS = { id: "hydrosim", cat: "hyd", title: "HydroSim Circuit Builder", desc: "Build a hydraulic circuit from ISO 1219 style symbols and watch it run." };
 const PS = { id: "pneusim", cat: "pne", title: "PneuSim Circuit Builder", desc: "Build pneumatic circuits with valves, sensors and cylinders, then run them." };
 const ES = { id: "electrosim", cat: "pne", title: "Electro-Pneumatic Builder", desc: "Wire buttons, sensors, relays and timers to solenoid valves and run the sequence." };
-const APPS = { hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
-const ALL = () => [HS, PS, ES].concat(TOOLS);
+const FL = { id: "faultlab", cat: "hyd", title: "Troubleshooting Lab", desc: "Find the hidden fault in a hydraulic circuit with as few measurements as possible." };
+const APPS = { faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
+const ALL = () => [HS, PS, ES, FL].concat(TOOLS);
 const ICONS = {
   str: '<path d="M5 6h22M5 26h22M10 6v4h12V6M10 26v-4h12v4M16 10v12"/>',
   phy: '<circle cx="16" cy="16" r="3"/><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/>',
@@ -28,13 +29,14 @@ function thumb(id) {
   g.fillStyle = "#0b1022"; g.fillRect(0, 0, 800, 420);
   const tool = TOOLS.find(x => x.id === id);
   if (tool) { const v = defaults(tool); tool.draw ? tool.draw(g, v, tool.compute(v), 1.3) : tool.id === "units" ? unitsArt(g) : checkArt(g); }
-  else id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
+  else id === "faultlab" ? labArt(g) : id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
   return cache[id] = c;
 }
 function unitsArt(g) { [["100 bar", 110], ["1450 psi", 210], ["10 MPa", 310]].forEach(([s, y], i) => D.text(g, 400, y, s, [INK, BLUE, RED][i], 56)); }
 function checkArt(g) { [0, 1, 2].forEach(i => { const y = 110 + i * 100; D.rect(g, 200, y - 28, 56, 56, "#14385c", BLUE); D.poly(g, [[212, y], [225, y + 13], [247, y - 14]], GOLD, 6); D.line(g, 290, y, 600 - i * 60, y, STEEL, 14); }); }
 function pneuArt(g) { [200, 440].forEach(x => { D.rect(g, x, 60, 180, 60); D.rect(g, x + 60, 60, 16, 60, INK); D.line(g, x + 76, 90, x + 220, 90, INK, 10); D.rect(g, x + 30, 230, 160, 70); D.line(g, x + 110, 230, x + 110, 300); D.arrow(g, x + 50, 295, x + 80, 235); D.arrow(g, x + 130, 235, x + 180, 295); D.line(g, x + 40, 120, x + 40, 230, BLUE, 4); D.line(g, x + 150, 120, x + 150, 230, BLUE, 4); D.line(g, x + 90, 300, x + 90, 370, BLUE, 4); }); D.line(g, 160, 370, 640, 370, BLUE, 6); }
 function ladderArt(g) { D.line(g, 150, 40, 150, 380, RED, 8); D.line(g, 650, 40, 650, 380, BLUE, 8); [110, 210, 310].forEach((y, i) => { D.line(g, 150, y, 650, y, STEEL, 4); [260, 380].slice(0, i === 2 ? 1 : 2).forEach(x => { D.rect(g, x - 14, y - 26, 28, 52, "#0b1022", "#0b1022"); D.line(g, x - 14, y - 26, x - 14, y + 26, INK, 6); D.line(g, x + 14, y - 26, x + 14, y + 26, INK, 6); }); D.circle(g, 550, y, 34, "#0b1022", i ? INK : GOLD); D.text(g, 550, y + 9, ["K1", "Y1", "Y2"][i], i ? INK : GOLD, 26); }); }
+function labArt(g) { [["150 bar", "?"], ["55 mm/s", "?"], ["30 L/min", "?"]].forEach(([s, m], i) => { const y = 120 + i * 95; D.rect(g, 190, y - 48, 420, 70, "#14385c", BLUE); D.text(g, 350, y, s, INK, 40); D.text(g, 550, y, m, GOLD, 44); }); }
 function circuitArt(g) {
   D.rect(g, 250, 40, 300, 70); D.rect(g, 370, 40, 18, 70, INK); D.line(g, 388, 75, 620, 75, INK, 14);
   D.rect(g, 270, 180, 260, 80); D.line(g, 357, 180, 357, 260); D.line(g, 443, 180, 443, 260); D.arrow(g, 300, 252, 300, 188); D.arrow(g, 330, 188, 330, 252);

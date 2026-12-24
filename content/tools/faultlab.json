@@ -1,0 +1,5 @@
+{
+ "principle": "Fault finding means testing one idea at a time. A measurement is useful when two possible faults would give different results.",
+ "formula": "Score = 100 − 10 per measurement − 30 per wrong diagnosis.",
+ "tryThis": "Before measuring, decide which two faults could explain the symptom, then choose the one check that separates them."
+}

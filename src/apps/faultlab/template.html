@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting Lab: graded hydraulic fault finding</title><style>{{CSS}}</style></head><body>
+<main>
+<header><h1>Troubleshooting Lab</h1><p id="record"></p><button id="next" type="button">New case</button></header>
+<p class="circuit">Machine: pump 30 L/min, relief valve 150 bar, 4/3 closed-centre valve, cylinder 63/36 mm with a 25 kN load. One component is faulty.</p>
+<p id="symptom" role="status"></p>
+<div class="score">Score <b id="score">100</b> · each measurement −10, each wrong answer −30</div>
+<div class="scroll"><table><thead><tr><th scope="col">Check</th><th scope="col">This machine</th><th scope="col">Healthy machine</th></tr></thead><tbody id="checks"></tbody></table></div>
+<h2>Your diagnosis</h2><div id="answers"></div>
+<div id="result" aria-live="polite"></div>
+<p class="note">Readings come from the simplified HydroSim model, not from a real machine. On real equipment, follow the maker's procedure and depressurise before working.</p>
+</main>
+<script>{{SCRIPT}}</script></body></html>

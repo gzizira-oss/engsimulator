@@ -78,3 +78,25 @@ test("piston leakage with both ports closed: pressures meet at load / rod area",
   const rod = Math.PI * .036 ** 2 / 4;
   near(r.bar("c.A"), 10000 / rod / 1e5, 1); near(r.bar("c.B"), 10000 / rod / 1e5, 1);
 });
+
+const LAB = new Function("H", "const { newComp, initState, buildNet, step, BAR, LPM } = H;\n" + read("src/apps/faultlab/lab.js") + "\nreturn { LAB_FAULTS, LAB_CHECKS, labCase, labSymptom, labScore, labCheck, labAnswer };")(H);
+test("troubleshooting lab: every fault has its own set of readings", () => {
+  const cases = Object.keys(LAB.LAB_FAULTS).map(LAB.labCase);
+  for (const c of cases) assert.notDeepStrictEqual(c.readings, c.healthy);
+  assert.strictEqual(new Set(cases.map(c => JSON.stringify(c.readings))).size, cases.length);
+});
+test("troubleshooting lab: two faults share each symptom and one check separates them", () => {
+  const [pump, relief, seal, spool] = ["pump", "relief", "cyl", "dcv43"].map(f => LAB.labCase(f).readings);
+  assert.ok(pump.v > 0 && seal.v > 0 && relief.v === 0 && spool.v === 0);
+  assert.ok(pump.drift === 0 && seal.drift < -5);
+  assert.ok(relief.pExt < 70 && spool.pExt > 140);
+});
+test("troubleshooting lab: score falls with measurements and wrong answers", () => {
+  const c = LAB.labCase("cyl");
+  LAB.labCheck(c, "drift"); LAB.labCheck(c, "drift");
+  assert.strictEqual(LAB.labScore(c), 90);
+  assert.strictEqual(LAB.labAnswer(c, "pump"), false);
+  assert.strictEqual(LAB.labAnswer(c, "cyl"), true);
+  LAB.labCheck(c, "v");
+  assert.strictEqual(LAB.labScore(c), 60);
+});

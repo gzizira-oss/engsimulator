@@ -23,7 +23,7 @@ Terminée quand chaque outil de ces deux rubriques est au niveau A et relu.
 Terminée quand 10 vraies personnes ont essayé et donné leur avis.
 
 ## Phase 4 : profondeur
-- [ ] Exercices de dépannage notés, avec correction
+- [x] Exercices de dépannage notés, avec correction (hydraulique, 4 pannes ; pneumatique à faire)
 - [ ] Parcours débutant vers technicien, espace formateur
 
 Terminée quand un formateur l'utilise en cours.
