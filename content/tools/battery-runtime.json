@@ -1,0 +1,5 @@
+{
+ "principle": "A battery stores a limited energy. Only part of it should be used, and an inverter loses some.",
+ "formula": "Runtime = Ah × V × depth of discharge × efficiency ÷ load power.",
+ "tryThis": "Change the depth of discharge from 50 % (lead-acid) to 90 % (lithium)."
+}

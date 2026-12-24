@@ -1,0 +1,4 @@
+TOOLS.push({ id: "tiles", cat: "civ", title: "Floor Tile Calculator", desc: "Number of floor or wall tiles for a surface, including cutting waste.",
+  inputs: [N("L", "Surface length", "m", 5, .1, 500), N("W", "Surface width", "m", 4, .1, 500), N("a", "Tile length", "cm", 60, 2, 300), N("b", "Tile width", "cm", 60, 2, 300), N("w", "Cutting waste", "%", 10, 0, 40), N("box", "Tiles per box", "", 4, 1, 200, 1)],
+  compute(v) { const area = v.L * v.W, n = Math.ceil(area / (v.a * v.b / 1e4) * (1 + v.w / 100) - 1e-9); return { out: [["Surface area", area, "m²"], ["Tiles needed", n, "tiles"], ["Boxes to buy", Math.ceil(n / v.box), "boxes"]], warn: "Estimate only: check quantities with your supplier." }; },
+  draw(g, v, r) { for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) D.rect(g, 190 + i * 70, 60 + j * 70, 66, 66, (i + j) % 2 ? "#14385c" : "#1d4b73", INK); D.text(g, 400, 385, fmt(r.out[1][1]) + " tiles", GOLD, 30); } });

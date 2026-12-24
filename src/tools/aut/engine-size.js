@@ -1,0 +1,4 @@
+TOOLS.push({ id: "engine-size", cat: "aut", title: "Engine Displacement Calculator", desc: "Engine capacity and compression ratio from bore and stroke.",
+  inputs: [N("b", "Bore", "mm", 82, 20, 200), N("s", "Stroke", "mm", 90, 20, 300), N("n", "Number of cylinders", "", 4, 1, 16, 1), N("c", "Volume above piston at top dead centre", "cm³", 50, 1, 1000)],
+  compute(v) { const one = PI / 4 * v.b ** 2 * v.s / 1000; return { out: [["Swept volume per cylinder", one, "cm³"], ["Engine displacement", one * v.n, "cm³"], ["Compression ratio", (one + v.c) / v.c, ": 1"], ["Stroke to bore ratio", v.s / v.b, ""]] }; },
+  draw(g, v, r) { D.rect(g, 300, 60, 200, 290); D.rect(g, 308, 180, 184, 60, STEEL); D.line(g, 400, 240, 400, 345, INK, 14); D.text(g, 400, 385, fmt(r.out[1][1]) + " cm³", GOLD, 28); } });

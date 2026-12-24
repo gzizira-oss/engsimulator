@@ -1,0 +1,4 @@
+TOOLS.push({ id: "battery-runtime", cat: "nrg", title: "Battery Runtime Calculator", desc: "How long a battery can power a load.",
+  inputs: [N("C", "Battery capacity", "Ah", 100, 1, 10000), N("U", "Battery voltage", "V", 12, 1, 1000), N("dod", "Usable depth of discharge", "%", 50, 10, 100), N("eta", "Inverter efficiency", "%", 85, 50, 100), N("P", "Load power", "W", 100, 1, 100000)],
+  compute(v) { const wh = v.C * v.U * v.dod / 100 * v.eta / 100; return { out: [["Stored energy", v.C * v.U, "Wh"], ["Usable energy", wh, "Wh"], ["Runtime", wh / v.P, "h"]], warn: "Capacity falls at high discharge current, low temperature and with age." }; },
+  draw(g, v, r) { D.rect(g, 220, 130, 330, 150, "#0b1022", INK); D.rect(g, 550, 175, 26, 60, INK); D.rect(g, 228, 138, 314 * v.dod / 100, 134, "#14385c", BLUE); D.text(g, 400, 350, fmt(r.out[2][1]) + " h", GOLD, 36); } });

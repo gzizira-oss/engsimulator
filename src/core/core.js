@@ -1,4 +1,4 @@
-const TOOLS = [], CATS = { hyd: "Hydraulics", pne: "Pneumatics", mec: "Mechanics", thm: "Thermal & Fluids", elec: "Electronics", msr: "Measuring Tools" };
+const TOOLS = [], CATS = { hyd: "Hydraulics", pne: "Pneumatics", mec: "Mechanics", thm: "Thermal & Fluids", elec: "Electronics", msr: "Measuring Tools", civ: "Construction", nrg: "Solar & Energy", fin: "Finance", aut: "Automotive" };
 const PI = Math.PI;
 const N = (k, label, unit, val, min, max, step) => ({ k, label, unit, val, min, max, step: step || "any" });
 const S = (k, label, opts, val) => ({ k, label, opts, val: val === undefined && Array.isArray(opts) ? opts[0][0] : val });

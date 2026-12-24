@@ -67,3 +67,16 @@ test("excavator: boom cylinder force matches virtual work", () => {
     close(run("excavator", g)["Boom cylinder force (total)"], d(energy) / d(length) / 1000);
   }
 });
+test("loan: paying the computed amount every month leaves a zero balance", () => {
+  for (const g of [{ P: 200000, i: 5, y: 20 }, { P: 15000, i: 9.5, y: 4 }]) {
+    const m = run("loan", g)["Monthly payment"]; let balance = g.P;
+    for (let k = 0; k < g.y * 12; k++) balance = balance * (1 + g.i / 1200) - m;
+    assert.ok(Math.abs(balance) < g.P * 1e-8, String(balance));
+  }
+});
+test("compound interest: matches a month by month account", () => {
+  for (const g of [{ P: 10000, m: 200, i: 7, y: 10 }, { P: 0, m: 500, i: 3, y: 25 }]) {
+    let balance = g.P; for (let k = 0; k < g.y * 12; k++) balance = balance * (1 + g.i / 1200) + g.m;
+    close(run("compound-interest", g)["Final value"], balance);
+  }
+});

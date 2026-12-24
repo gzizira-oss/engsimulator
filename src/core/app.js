@@ -14,9 +14,13 @@ const ICONS = {
   elec: '<path d="M18 3 7 18h8l-2 11 12-16h-8Z"/>',
   pne: '<path d="M3 11h16a4 4 0 1 0-4-4M3 17h22a4 4 0 1 1-4 4M3 23h10"/>',
   thm: '<path d="M13 19V7a3 3 0 0 1 6 0v12a6 6 0 1 1-6 0ZM16 12v11"/>',
+  civ: '<path d="M4 27V15l12-9 12 9v12ZM12 27v-8h8v8"/>',
+  nrg: '<circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3"/>',
+  fin: '<path d="M5 27h22M8 27v-8M14 27V13M20 27v-11M26 27V7"/>',
+  aut: '<path d="M5 22v-6l3-7h16l3 7v6ZM5 16h22M9 22v4M23 22v4"/>',
   msr: '<path d="M4 22 22 4l6 6-18 18ZM9 19l3 3M13 15l2 2M17 11l3 3"/>'
 };
-const BLURB = { str: "Stress, torsion, springs, bearings and welds.", phy: "Optics, waves, motion, decay and pH.", hyd: "Cylinders, pumps, pipes, accumulators and circuits.", mec: "Gears, linkages, beams, vibration and belts.", elec: "Circuits, power, timers and logic.", pne: "Cylinders, compressors and air receivers.", thm: "Flow, gases, heat and engine cycles.", msr: "Practise reading precision instruments." };
+const BLURB = { str: "Stress, torsion, springs, bearings and welds.", phy: "Optics, waves, motion, decay and pH.", hyd: "Cylinders, pumps, pipes, accumulators and circuits.", mec: "Gears, linkages, beams, vibration and belts.", elec: "Circuits, power, timers and logic.", pne: "Cylinders, compressors and air receivers.", thm: "Flow, gases, heat and engine cycles.", msr: "Practise reading precision instruments.", civ: "Concrete, bricks, paint and floor tiles.", nrg: "Solar panels, electricity cost and battery runtime.", fin: "Loans, savings growth, discount and tax.", aut: "Fuel cost, tire sizes and engine displacement." };
 const icon = c => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[c]}</svg>`;
 const LINK = id => window.SLUGS ? (id ? window.SLUGS[id] || id : "index") + ".html" : "#" + id;
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");

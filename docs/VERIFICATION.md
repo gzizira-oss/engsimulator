@@ -95,6 +95,39 @@ No tool may be presented as validated before it reaches level A and a specialist
 | Cutting Speed and Feed | C | 1 |
 | Sheet Metal Bend Allowance | C | 1 |
 
+## Construction
+
+| Tool | Level | Cases |
+|---|---|---|
+| Brick and Block Calculator | C | 1 |
+| Concrete Calculator | C | 2 |
+| Paint Calculator | C | 1 |
+| Floor Tile Calculator | C | 2 |
+
+## Solar & Energy
+
+| Tool | Level | Cases |
+|---|---|---|
+| Battery Runtime Calculator | C | 1 |
+| Electricity Cost Calculator | C | 1 |
+| Solar Panel Calculator | C | 2 |
+
+## Finance
+
+| Tool | Level | Cases |
+|---|---|---|
+| Compound Interest Calculator | B | 1 |
+| Discount and VAT Calculator | C | 1 |
+| Loan and Mortgage Calculator | B | 1 |
+
+## Automotive
+
+| Tool | Level | Cases |
+|---|---|---|
+| Engine Displacement Calculator | C | 2 |
+| Fuel Cost Calculator | C | 1 |
+| Tire Size Calculator | C | 2 |
+
 ## Strength of Materials
 
 | Tool | Level | Cases |
@@ -124,8 +157,8 @@ No tool may be presented as validated before it reaches level A and a specialist
 ## Totals
 
 - A: 12
-- B: 4
-- C: 54
+- B: 6
+- C: 65
 - none: 2
 
 The three circuit builders have behaviour tests in `tests/apps.test.js`. Their physics has not been compared with real equipment.

@@ -1,0 +1,5 @@
+{
+ "principle": "Fuel use grows with distance at a given average consumption.",
+ "formula": "Litres = distance × consumption ÷ 100. Cost = litres × price.",
+ "tryThis": "Raise consumption by 1 L/100 km, as at higher speed, and compare."
+}

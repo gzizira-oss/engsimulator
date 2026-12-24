@@ -1,0 +1,20 @@
+[
+ {"tool": "concrete", "set": {}, "output": "Volume to order", "expected": 2.2, "source": "hand calculation by the author"},
+ {"tool": "concrete", "set": {}, "output": "Cement bags", "expected": 16, "source": "hand calculation by the author"},
+ {"tool": "bricks", "set": {}, "output": "Bricks to buy", "expected": 1046, "source": "hand calculation by the author"},
+ {"tool": "paint", "set": {}, "output": "Paint needed", "expected": 8, "source": "hand calculation by the author"},
+ {"tool": "tiles", "set": {}, "output": "Tiles needed", "expected": 62, "source": "hand calculation by the author"},
+ {"tool": "tiles", "set": {}, "output": "Boxes to buy", "expected": 16, "source": "hand calculation by the author"},
+ {"tool": "solar", "set": {}, "output": "Required array power", "expected": 2.6667, "source": "hand calculation by the author"},
+ {"tool": "solar", "set": {}, "output": "Number of panels", "expected": 5, "source": "hand calculation by the author"},
+ {"tool": "electricity-cost", "set": {}, "output": "Cost per month", "expected": 162, "source": "hand calculation by the author"},
+ {"tool": "battery-runtime", "set": {}, "output": "Runtime", "expected": 5.1, "source": "hand calculation by the author"},
+ {"tool": "loan", "set": {}, "output": "Monthly payment", "expected": 1319.91, "source": "hand calculation by the author"},
+ {"tool": "compound-interest", "set": {}, "output": "Final value", "expected": 54713.6, "source": "hand calculation by the author"},
+ {"tool": "discount-vat", "set": {}, "output": "Total to pay", "expected": 1080, "source": "hand calculation by the author"},
+ {"tool": "fuel-cost", "set": {}, "output": "Cost per person", "expected": 227.5, "source": "hand calculation by the author"},
+ {"tool": "tire-size", "set": {}, "output": "Original diameter", "expected": 631.9, "source": "hand calculation by the author"},
+ {"tool": "tire-size", "set": {}, "output": "True speed at 100 km/h shown", "expected": 100.38, "source": "hand calculation by the author"},
+ {"tool": "engine-size", "set": {}, "output": "Engine displacement", "expected": 1901.2, "source": "hand calculation by the author"},
+ {"tool": "engine-size", "set": {}, "output": "Compression ratio", "expected": 10.506, "source": "hand calculation by the author"}
+]

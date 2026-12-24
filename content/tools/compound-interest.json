@@ -1,0 +1,5 @@
+{
+ "principle": "Interest is added to the balance, so later interest is earned on earlier interest.",
+ "formula": "Value = P(1 + r)^n + deposit × ((1 + r)^n − 1) ÷ r, deposits at month end.",
+ "tryThis": "Double the duration and compare the interest earned."
+}

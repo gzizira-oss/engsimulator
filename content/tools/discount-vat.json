@@ -1,0 +1,5 @@
+{
+ "principle": "A discount lowers the taxable price, then VAT applies to the reduced amount.",
+ "formula": "Total = price × (1 − discount) × (1 + VAT).",
+ "tryThis": "Set the discount to 0 to get the price with tax only."
+}

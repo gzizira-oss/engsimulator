@@ -1,0 +1,5 @@
+{
+ "principle": "Energy is power multiplied by time. The bill charges energy in kilowatt-hours.",
+ "formula": "kWh = watts × hours ÷ 1000. Cost = kWh × price.",
+ "tryThis": "Compare a 2000 W heater with a 100 W fan over the same hours."
+}

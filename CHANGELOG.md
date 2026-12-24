@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.0
+- Four new subjects with 13 calculators: Construction, Solar & Energy, Finance, Automotive.
+
 ## 0.11.0
 - Troubleshooting Lab: graded hydraulic fault finding with 4 hidden faults; readings come from the HydroSim engine.
 

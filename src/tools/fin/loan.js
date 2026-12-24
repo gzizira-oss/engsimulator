@@ -1,0 +1,4 @@
+TOOLS.push({ id: "loan", cat: "fin", title: "Loan and Mortgage Calculator", desc: "Monthly payment, total interest and total cost of a fixed rate loan.",
+  inputs: [N("P", "Loan amount", "", 200000, 100, 1e8), N("i", "Annual interest rate", "%", 5, 0, 40), N("y", "Duration", "years", 20, 1, 50)],
+  compute(v) { const r = v.i / 1200, n = Math.round(v.y * 12), m = r ? v.P * r / (1 - Math.pow(1 + r, -n)) : v.P / n; return { out: [["Monthly payment", m, ""], ["Total repaid", m * n, ""], ["Total interest", m * n - v.P, ""], ["Number of payments", n, ""]], warn: "Excludes fees and insurance. Ask your lender for the exact figures." }; },
+  draw(g, v, r) { const total = r.out[1][1], a = v.P / total; D.rect(g, 150, 150, 500 * a, 80, "#14385c", BLUE); D.rect(g, 150 + 500 * a, 150, 500 * (1 - a), 80, OIL, GOLD); D.text(g, 400, 110, fmt(r.out[0][1]) + " per month", INK, 30); D.text(g, 400, 290, "Blue: amount borrowed. Gold: interest", INK, 20); } });

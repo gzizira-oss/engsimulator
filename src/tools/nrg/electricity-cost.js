@@ -1,0 +1,4 @@
+TOOLS.push({ id: "electricity-cost", cat: "nrg", title: "Electricity Cost Calculator", desc: "Energy and cost of running an appliance over a month and a year.",
+  inputs: [N("P", "Appliance power", "W", 1500, 1, 100000), N("h", "Hours of use per day", "h", 3, 0, 24), N("d", "Days per month", "days", 30, 1, 31), N("c", "Price per kWh", "", 1.2, 0, 100)],
+  compute(v) { const e = v.P * v.h * v.d / 1000; return { out: [["Energy per month", e, "kWh"], ["Cost per month", e * v.c, ""], ["Cost per year", e * v.c * 12, ""]], warn: "One flat price: tiered tariffs, taxes and standing charges are not included." }; },
+  draw(g, v, r) { D.poly(g, [[420, 60], [320, 220], [390, 220], [360, 340], [480, 170], [405, 170], [420, 60]], GOLD, 6); D.text(g, 400, 385, fmt(r.out[0][1]) + " kWh / month", INK, 28); } });
