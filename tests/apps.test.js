@@ -100,3 +100,48 @@ test("troubleshooting lab: score falls with measurements and wrong answers", () 
   LAB.labCheck(c, "v");
   assert.strictEqual(LAB.labScore(c), 60);
 });
+
+const PLC = new Function("module", read("src/apps/plc/engine.js") + "\nreturn module.exports;")({});
+const plc = name => { const s = PLC.plcState(), rungs = PLC.PLC_EXAMPLES[name], inp = {}; return { s, inp, run(t = .05) { for (let i = 0; i < Math.round(t / .05); i++) PLC.plcScan(rungs, s, inp, .05); return s.bit; } }; };
+test("PLC: the start button seals in until stop", () => {
+  const p = plc("Motor start / stop");
+  p.inp["I0.0"] = true; assert.strictEqual(p.run()["Q0.0"], true);
+  p.inp["I0.0"] = false; assert.strictEqual(p.run()["Q0.0"], true);
+  p.inp["I0.1"] = true; assert.strictEqual(p.run()["Q0.0"], false);
+});
+test("PLC: on-delay timer waits its preset and resets when the input drops", () => {
+  const p = plc("Delayed start"); p.inp["I0.0"] = true;
+  assert.ok(!p.run(2.9)["Q0.0"]); assert.ok(p.run(.2)["Q0.0"]);
+  p.inp["I0.0"] = false; assert.ok(!p.run()["Q0.0"]); assert.strictEqual(p.s.acc.T0, 0);
+});
+test("PLC: counter counts edges, not scans, and resets", () => {
+  const p = plc("Parts counter");
+  for (let i = 0; i < 5; i++) { p.inp["I0.0"] = true; p.run(.5); p.inp["I0.0"] = false; p.run(.1); }
+  assert.strictEqual(p.s.acc.C0, 5); assert.ok(p.s.bit["Q0.0"]);
+  p.inp["I0.1"] = true; p.run(.1); assert.strictEqual(p.s.acc.C0, 0); assert.ok(!p.s.bit["Q0.0"]);
+});
+test("PLC: traffic light shows exactly one lamp while running", () => {
+  const p = plc("Traffic light"); p.inp["I0.0"] = true; const seen = new Set();
+  for (let i = 0; i < 400; i++) { const b = p.run(); const on = ["Q0.0", "Q0.1", "Q0.2"].filter(k => b[k]); if (i > 2) assert.ok(on.length <= 1); on.forEach(k => seen.add(k)); }
+  assert.strictEqual(seen.size, 3);
+});
+
+const DC = new Function("module", read("src/apps/circuit/engine.js") + "\nreturn module.exports;")({});
+const flowing = (parts, type) => DC.dcSolve(parts).filter((_, i) => parts[i].type === type);
+test("circuit: open switch stops the current, closed switch obeys Ohm's law", () => {
+  const parts = DC.DC_EXAMPLES["Lamp and switch"].map(p => ({ ...p }));
+  near(flowing(parts, "lamp")[0].i, 0, 1e-6);
+  parts.find(p => p.type === "switch").closed = true;
+  near(Math.abs(flowing(parts, "lamp")[0].i), 12 / (48 + .1), 1e-3);
+});
+test("circuit: series resistors add and parallel lamps share the battery current", () => {
+  near(Math.abs(flowing(DC.DC_EXAMPLES["Series resistors"], "resistor")[1].i), 12 / 300.1, 1e-4);
+  const par = DC.DC_EXAMPLES["Parallel lamps"].map(p => ({ ...p, closed: true }));
+  const [a, b] = flowing(par, "lamp"), battery = flowing(par, "battery")[0];
+  near(battery.i, Math.abs(a.i) + Math.abs(b.i), 1e-6); near(battery.i, 12 / 24.1, 1e-3);
+});
+test("circuit: power from the battery equals the power used", () => {
+  const parts = DC.DC_EXAMPLES["Parallel lamps"].map(p => ({ ...p, closed: true })), r = DC.dcSolve(parts);
+  const used = parts.reduce((s, p, i) => s + (p.type === "battery" ? r[i].i ** 2 * .1 : r[i].p), 0);
+  near(used, 12 * r[parts.findIndex(p => p.type === "battery")].i, 1e-3);
+});

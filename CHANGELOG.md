@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.0
+- PLC Ladder Logic Simulator (contacts, parallel branches, timers, counters, editor) and Electric Circuit Builder (DC, animated current).
+
 ## 0.12.0
 - Four new subjects with 13 calculators: Construction, Solar & Energy, Finance, Automotive.
 
