@@ -44,3 +44,26 @@ test("pneumatic cylinder: retraction is weaker than extension", () => {
 test("press: the two-stage pump needs a smaller motor", () => {
   const r = run("press"); assert.ok(r["Electric motor power"] < r["Single-pump motor, same flow and pressure"]);
 });
+test("dump truck: cylinder force matches virtual work (lifting power = cylinder power)", () => {
+  for (const g of [{ m: 12000, c: 1.8, h: .6, a: 2.8, bx: 1.2, by: .5, D: 150, end: 50 }, { m: 30000, c: 2.5, h: 1, a: 4, bx: 1.5, by: .8, D: 200, end: 45 }]) {
+    const length = th => Math.hypot(g.a * Math.cos(th) - g.bx, g.a * Math.sin(th) + g.by);
+    const height = th => g.c * Math.sin(th) + g.h * Math.cos(th);
+    const d = (f, th) => (f(th + 1e-6) - f(th - 1e-6)) / 2e-6;
+    let max = 0;
+    for (let i = 0; i <= 50; i++) { const th = g.end * i / 50 * Math.PI / 180; max = Math.max(max, g.m * 9.81 * d(height, th) / d(length, th)); }
+    const r = run("dump-truck", g), stroke = length(g.end * Math.PI / 180) - length(0);
+    close(r["Maximum cylinder force"], max / 1000);
+    close(r["Cylinder stroke"], stroke * 1000);
+    close(r["Oil volume"], Math.PI * (g.D / 2000) ** 2 * stroke * 1000);
+  }
+});
+test("excavator: boom cylinder force matches virtual work", () => {
+  for (const g of [{ a: 35, b: -80, m: 1500, L1: 4.6, L2: 2.5 }, { a: 10, b: -60, m: 3000, L1: 5.5, L2: 3 }]) {
+    const rel = g.b * Math.PI / 180, B = [.6, -.6];
+    const length = a => Math.hypot(.4 * g.L1 * Math.cos(a) - B[0], .4 * g.L1 * Math.sin(a) - B[1]);
+    // potential energy of bucket load, boom and stick, each at its own height
+    const energy = a => { const joint = g.L1 * Math.sin(a), tip = joint + g.L2 * Math.sin(a + rel); return 9.81 * (g.m * tip + 180 * g.L1 * joint / 2 + 160 * g.L2 * (joint + tip) / 2); };
+    const d = f => { const a = g.a * Math.PI / 180; return (f(a + 1e-6) - f(a - 1e-6)) / 2e-6; };
+    close(run("excavator", g)["Boom cylinder force (total)"], d(energy) / d(length) / 1000);
+  }
+});

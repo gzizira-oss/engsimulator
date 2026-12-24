@@ -18,14 +18,14 @@ No tool may be presented as validated before it reaches level A and a specialist
 | Pipe Sizing | A | 6 |
 | Pascal's Law | A | 2 |
 | Accumulator | A | 3 |
-| Unit Converter | C | 1 |
+| Unit Converter | A | 8 |
 | Pressure, Flow and Power | A | 4 |
 | Hydraulic Hose Sizing | B | 2 |
 | Directional Valve Explorer | C | 1 |
 | Hydraulic Press | A | 7 |
 | Hydraulic Brake System | A | 4 |
-| Dump Truck Tipping | C | 1 |
-| Excavator Arm | C | 1 |
+| Dump Truck Tipping | B | 1 |
+| Excavator Arm | B | 1 |
 | Hydraulic Troubleshooting | none | 0 |
 
 ## Pneumatics
@@ -123,9 +123,9 @@ No tool may be presented as validated before it reaches level A and a specialist
 
 ## Totals
 
-- A: 10
-- B: 2
-- C: 58
+- A: 11
+- B: 4
+- C: 55
 - none: 2
 
 The three circuit builders have behaviour tests in `tests/apps.test.js`. Their physics has not been compared with real equipment.
@@ -149,6 +149,7 @@ The three circuit builders have behaviour tests in `tests/apps.test.js`. Their p
 - [OpenStax University Physics vol. 1, example 14.3](https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics)
 - [AutomationDirect air consumption example](https://automationdirect.com/pneumatics/misc/air_consumption)
 - [Engineering Toolbox, compressed air receivers](https://www.engineeringtoolbox.com/compressed-air-receivers-d_846.html)
+- [NIST SP 811 Appendix B.9](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)
 
 ## Notes on the sources
 
@@ -160,3 +161,6 @@ The three circuit builders have behaviour tests in `tests/apps.test.js`. Their p
 - Accumulator: the lecture uses its pressures directly in the gas law; the cases subtract 1.013 bar because the tool expects gauge pressures. Only isothermal examples are used.
 - Brake: only the line pressure is compared. The article rounds piston areas, and its clamp force does not match its own inputs, so clamp force and torque are not covered.
 - Hose sizing and FRL sizing: no usable published example found. The FRL port capacities in the tool are unsourced typical values and need a manufacturer catalogue.
+- Unit converter (NIST SP 811 Appendix B.9, read 2026-12-24 through automated extraction): psi, US gallon, inch, horsepower (mechanical and metric), pound-force and pound-force foot factors agree within 1e-6. bar, atm and kgf/cm² factors have no test case.
+- Dump truck and excavator: no published example used. Checked by virtual work, which tests the equilibrium of the simplified geometry only, not arm weights or how well the geometry matches a real machine.
+- Hose sizing: surpluscenter article not readable; Kramp gives velocity ranges only (suction 0.6-1.25 m/s, pressure 2.5-4.5 m/s), no worked example.
