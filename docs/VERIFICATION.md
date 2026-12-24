@@ -22,8 +22,8 @@ No tool may be presented as validated before it reaches level A and a specialist
 | Pressure, Flow and Power | A | 4 |
 | Hydraulic Hose Sizing | B | 2 |
 | Directional Valve Explorer | C | 1 |
-| Hydraulic Press | B | 2 |
-| Hydraulic Brake System | C | 2 |
+| Hydraulic Press | A | 7 |
+| Hydraulic Brake System | A | 4 |
 | Dump Truck Tipping | C | 1 |
 | Excavator Arm | C | 1 |
 | Hydraulic Troubleshooting | none | 0 |
@@ -123,9 +123,9 @@ No tool may be presented as validated before it reaches level A and a specialist
 
 ## Totals
 
-- A: 8
-- B: 3
-- C: 59
+- A: 10
+- B: 2
+- C: 58
 - none: 2
 
 The three circuit builders have behaviour tests in `tests/apps.test.js`. Their physics has not been compared with real equipment.
@@ -140,6 +140,10 @@ The three circuit builders have behaviour tests in `tests/apps.test.js`. Their p
 - [Lecture 11 Hydraulic motors, example 1.12, motor torque](https://mechanicalengineering120.wordpress.com/wp-content/uploads/2017/11/lecture-11_hydraulic-motors-continued.pdf)
 - [NPTEL Lecture 8, example 1.12](https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%201/Lecture%208.pdf)
 - [NPTEL module 2 lecture 6, laminar oil line (1.4 kp/cm2)](https://archive.nptel.ac.in/content/storage2/courses/112105046/m2L6.pdf)
+- [NPTEL Lecture 26, example 1.19](https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%203/Lecture%2026.pdf)
+- [NPTEL Lecture 26, example 1.29](https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%203/Lecture%2026.pdf)
+- [Brake & Front End, brake math (1 inch bore)](https://www.brakeandfrontend.com/brake-math/)
+- [Brake & Front End, brake math (0.75 inch bore)](https://www.brakeandfrontend.com/brake-math/)
 - [NPTEL Lecture 29, example 1.8 (isothermal)](https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%203/Lecture%2029.pdf)
 - [NPTEL Lecture 29, example 1.12 (isothermal)](https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%203/Lecture%2029.pdf)
 - [OpenStax University Physics vol. 1, example 14.3](https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics)
@@ -154,3 +158,5 @@ The three circuit builders have behaviour tests in `tests/apps.test.js`. Their p
 - These are teaching examples, not measurements on equipment. A specialist review is still required.
 - Pneumatic cylinder: the source ignores the rod, so the case uses the smallest rod the tool accepts.
 - Accumulator: the lecture uses its pressures directly in the gas law; the cases subtract 1.013 bar because the tool expects gauge pressures. Only isothermal examples are used.
+- Brake: only the line pressure is compared. The article rounds piston areas, and its clamp force does not match its own inputs, so clamp force and torque are not covered.
+- Hose sizing and FRL sizing: no usable published example found. The FRL port capacities in the tool are unsourced typical values and need a manufacturer catalogue.

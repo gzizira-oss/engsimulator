@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+- Press: pump efficiency is now an input (was fixed at 85 %).
+- Press and brake tools compared with published examples.
+
 ## 0.7.0
 - Accumulator, Pascal, pneumatic cylinder and air receiver compared with published examples.
 

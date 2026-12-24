@@ -6,3 +6,5 @@
 - These are teaching examples, not measurements on equipment. A specialist review is still required.
 - Pneumatic cylinder: the source ignores the rod, so the case uses the smallest rod the tool accepts.
 - Accumulator: the lecture uses its pressures directly in the gas law; the cases subtract 1.013 bar because the tool expects gauge pressures. Only isothermal examples are used.
+- Brake: only the line pressure is compared. The article rounds piston areas, and its clamp force does not match its own inputs, so clamp force and torque are not covered.
+- Hose sizing and FRL sizing: no usable published example found. The FRL port capacities in the tool are unsourced typical values and need a manufacturer catalogue.
