@@ -1,0 +1,7 @@
+[
+ {"tool": "accumulator", "set": {"V0": 15.18, "p0": 65.987, "p1": 102.487, "p2": 205.987, "n": 1}, "output": "Oil volume delivered", "expected": 4.917, "tolerance": 0.01, "source": "course: NPTEL Lecture 29, example 1.8 (isothermal)", "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%203/Lecture%2029.pdf"},
+ {"tool": "accumulator", "set": {"V0": 172, "p0": 82.987, "p1": 124.987, "p2": 208.987, "n": 1}, "output": "Oil volume delivered", "expected": 46.1, "tolerance": 0.01, "source": "course: NPTEL Lecture 29, example 1.12 (isothermal)", "url": "https://archive.nptel.ac.in/content/storage2/courses/112106175/Module%203/Lecture%2029.pdf"},
+ {"tool": "pascal", "set": {"d1": 5, "d2": 25, "F1": 500}, "output": "Force on large piston", "expected": 12500, "tolerance": 0.001, "source": "book: OpenStax University Physics vol. 1, example 14.3", "url": "https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics"},
+ {"tool": "pneumatic-cylinder", "set": {"D": 50.8, "d": 2, "s": 101.6, "n": 30, "p": 5.516}, "output": "Air consumption", "expected": 79.57, "tolerance": 0.01, "source": "catalogue: AutomationDirect air consumption example", "url": "https://automationdirect.com/pneumatics/misc/air_consumption"},
+ {"tool": "air-receiver", "set": {"V": 3455, "Qd": 28317, "lo": 6.895, "hi": 7.584}, "output": "Rest time", "expected": 5, "tolerance": 0.01, "source": "reference: Engineering Toolbox, compressed air receivers", "url": "https://www.engineeringtoolbox.com/compressed-air-receivers-d_846.html"}
+]

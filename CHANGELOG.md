@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0
+- Accumulator, Pascal, pneumatic cylinder and air receiver compared with published examples.
+
 ## 0.6.0
 - Cylinder, pump and motor, hydraulic power and pipe tools compared with published course examples.
 

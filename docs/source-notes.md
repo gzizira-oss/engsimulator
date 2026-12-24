@@ -4,3 +4,5 @@
 - Lecture 13, example 1.5: the extracted retraction force is 42.2 kN, but 120 bar on an 80/40 mm annulus gives 45.2 kN. It may be an error in the source or in the extraction, so no test uses it.
 - Some other examples in lectures 8 and 11 came out garbled (a flow or pressure value); they are not used.
 - These are teaching examples, not measurements on equipment. A specialist review is still required.
+- Pneumatic cylinder: the source ignores the rod, so the case uses the smallest rod the tool accepts.
+- Accumulator: the lecture uses its pressures directly in the gas law; the cases subtract 1.013 bar because the tool expects gauge pressures. Only isothermal examples are used.
