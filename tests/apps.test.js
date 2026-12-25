@@ -167,3 +167,36 @@ test("gear train: ratio, direction, torque and power balance", () => {
   const lossy = GT.gearTrain([[20, 40]], 1000, 10, 90);
   assert.ok(lossy.rpm < 0); near(lossy.powerOut / lossy.powerIn, .9, 1e-9);
 });
+
+const load = file => new Function("module", read(file) + "\nreturn module.exports;")({});
+test("engine: strokes, valves and compression pressure", () => {
+  const E = load("src/apps/engine/engine.js");
+  assert.deepStrictEqual([90, 270, 450, 630].map(a => E.engState(a, 9).name), ["Intake", "Compression", "Power", "Exhaust"]);
+  near(E.engTravel(0), 0, 1e-12); near(E.engTravel(180), 1, 1e-12); near(E.engState(359.999, 9).pressure, 9 ** 1.4, .01);
+  near(E.engEfficiency(9), .5848, 1e-4);
+});
+test("oscilloscope: RMS and peak to peak agree with the sampled signal", () => {
+  const S = load("src/apps/scope/engine.js");
+  for (const wave of ["sine", "square", "triangle", "saw"]) {
+    const s = { wave, f: 100, a: 3, phase: 30, offset: 1 }, v = Array.from({ length: 20000 }, (_, i) => S.scValue(s, i / 20000 * .01)), m = S.scMeasure(s);
+    near(Math.sqrt(v.reduce((q, x) => q + x * x, 0) / v.length), m.rms, .01); near(Math.max(...v) - Math.min(...v), m.vpp, .01);
+  }
+});
+test("orbit: circular speed keeps the radius, energy is conserved, escape is detected", () => {
+  const O = load("src/apps/orbit/engine.js"), p = { x: 160, y: 0, vx: 0, vy: -O.orbCircular(160) }, e = O.orbEnergy(p);
+  assert.strictEqual(O.orbKind(p), "Circular orbit");
+  for (let i = 0; i < 300; i++) assert.ok(O.orbStep(p, .016));
+  near(Math.hypot(p.x, p.y), 160, .5); near(O.orbEnergy(p) / e, 1, 1e-4);
+  assert.strictEqual(O.orbKind({ x: 160, y: 0, vx: 0, vy: 1.01 * O.orbEscape(160) }), "Escapes");
+  assert.strictEqual(O.orbKind({ x: 160, y: 0, vx: 0, vy: .2 * O.orbCircular(160) }), "Falls into the star");
+});
+test("waves: a disturbance travels, stays bounded and is stopped by a wall", () => {
+  const W = load("src/apps/waves/engine.js"), k = W.wvTank(120, 80);
+  W.wvPreset(k, "one"); for (let i = 0; i < 40; i++) W.wvStep(k, 16);
+  assert.ok(Math.abs(k.now[40 * 120 + 70]) > 1e-3, "wave did not arrive"); assert.ok(Math.abs(k.now[40 * 120 + 110]) < 1e-3, "wave arrived too early");
+  for (let i = 0; i < 2000; i++) W.wvStep(k, 16);
+  assert.ok(k.now.every(v => Math.abs(v) < 5));
+  W.wvPreset(k, "slit1"); for (let y = 0; y < 80; y++) k.wall[y * 120 + 70] = k.wall[y * 120 + 71] = 1;
+  for (let i = 0; i < 400; i++) W.wvStep(k, 16);
+  assert.ok(k.now[40 * 120 + 90] === 0);
+});

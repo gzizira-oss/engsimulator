@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-Stroke Engine Simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>Four-Stroke Engine</h1><button type="button" id="run">⏸ Pause</button></header>
+<main>
+<section><label>Animation speed: <b id="speed-v"></b> °/s<input id="speed" type="range" min="20" max="720" step="10" value="180"></label>
+<label>Compression ratio: <b id="cr-v"></b><input id="cr" type="range" min="6" max="14" step="0.5" value="9"></label>
+<label>Crank angle (drag to step)<input id="angle" type="range" min="0" max="719" value="30"></label>
+<dl id="readings"></dl></section>
+<section class="mid"><h2 id="stroke" role="status"></h2><canvas id="engine" width="360" height="520" aria-label="Animated cylinder"></canvas></section>
+<section><h2>Pressure and volume</h2><canvas id="pv" width="360" height="240" aria-label="Pressure volume diagram"></canvas><p class="hint">Ideal cycle: real engines have rounded loops and lose more heat.</p></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>

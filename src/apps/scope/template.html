@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oscilloscope Simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>Oscilloscope</h1>
+<select id="mode" aria-label="Display mode"><option value="dual">Two channels</option><option value="sum">Sum CH1 + CH2</option><option value="xy">XY (Lissajous)</option></select>
+<select id="tdiv" aria-label="Time per division"><option value="0.5">0.5 ms/div</option><option value="1">1 ms/div</option><option value="2" selected>2 ms/div</option><option value="5">5 ms/div</option><option value="10">10 ms/div</option></select>
+<select id="vdiv" aria-label="Volts per division"><option value="1">1 V/div</option><option value="2" selected>2 V/div</option><option value="5">5 V/div</option></select>
+<button type="button" id="run">⏸ Hold</button></header>
+<main>
+<section id="channels"></section>
+<section><canvas id="screen" width="800" height="640" aria-label="Oscilloscope screen"></canvas><p class="hint">Set equal frequencies and a 90° phase shift in XY mode to draw a circle.</p></section>
+<section id="readings"></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>

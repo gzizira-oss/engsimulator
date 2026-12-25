@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wave Interference Simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>Wave Interference Tank</h1><select id="preset" aria-label="Set-up"><option value="two">Two sources</option><option value="one">One source</option><option value="slit2">Double slit</option><option value="slit1">Single slit</option></select><button type="button" id="run">⏸ Pause</button><button type="button" id="reset">Reset</button></header>
+<main>
+<section><label>Wavelength: <b id="wl-v"></b> cells<input id="wl" type="range" min="8" max="36" value="16"></label><p class="hint">Click the water to add a source. Bright and dark are crests and troughs; calm lines are where waves cancel.</p></section>
+<section><canvas id="tank" width="240" height="160" aria-label="Ripple tank"></canvas></section>
+<section><h2>Look for</h2><p class="hint">With two sources, a shorter wavelength gives more fringes. With one slit, a longer wavelength spreads more.</p></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>

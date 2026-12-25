@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.15.0
+- Four-Stroke Engine, Oscilloscope, Gravity and Orbit, and Wave Interference simulators.
+
 ## 0.14.0
 - Logic Circuit Simulator (gates, wiring, truth table, latches) and animated Gear Train Simulator.
 

@@ -1,0 +1,5 @@
+{
+ "principle": "Gravity pulls toward the star with a force that falls with the square of the distance. The launch speed decides the shape of the path.",
+ "formula": "Circular speed = √(GM ÷ r). Escape speed = √2 × circular speed.",
+ "tryThis": "Start from Circular, then launch slightly faster and watch the ellipse grow."
+}

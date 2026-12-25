@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravity and Orbit Simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>Gravity and Orbits</h1><button type="button" id="run">⏸ Pause</button><button type="button" id="clear">Clear</button></header>
+<main>
+<section><h2>Launch at 160 from the star</h2><div class="bar"><button type="button" data-factor="1">Circular</button><button type="button" data-factor="1.2">Ellipse</button><button type="button" data-factor="1.45">Escape</button><button type="button" data-factor="0.4">Crash</button></div>
+<label>Time speed<input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"></label>
+<p class="hint">Or drag on the sky: the start of the drag is the position, the arrow is the velocity.</p></section>
+<section><canvas id="space" width="800" height="640" aria-label="Orbit sandbox"></canvas><p class="hint">One fixed star; bodies do not attract each other. Units are arbitrary.</p></section>
+<section><h2>Readings</h2><dl id="readings"></dl></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>

@@ -8,8 +8,12 @@ const PL = { id: "plc", cat: "elec", title: "PLC Ladder Logic Simulator", desc: 
 const CB = { id: "circuit", cat: "elec", title: "Electric Circuit Builder", desc: "Place batteries, switches, lamps and resistors and watch the current flow." };
 const LS = { id: "logic", cat: "elec", title: "Logic Circuit Simulator", desc: "Wire AND, OR, NOT and XOR gates, flip switches and read the truth table." };
 const GS = { id: "gearbox", cat: "mec", title: "Gear Train Simulator", desc: "Animated compound gear train with ratio, speed, torque and power." };
-const APPS = { logic: "LOGICSIM", gearbox: "GEARSIM", plc: "PLCSIM", circuit: "CIRCUITSIM", faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
-const ALL = () => [HS, PS, ES, FL, PL, CB, LS, GS].concat(TOOLS);
+const EN = { id: "engine", cat: "thm", title: "Four-Stroke Engine Simulator", desc: "Watch piston, valves and spark through the four strokes with a live pressure diagram." };
+const OS = { id: "scope", cat: "elec", title: "Oscilloscope Simulator", desc: "Two-channel oscilloscope with function generator, sum and XY Lissajous modes." };
+const OR = { id: "orbit", cat: "phy", title: "Gravity and Orbit Simulator", desc: "Launch bodies around a star and get circles, ellipses, escapes and crashes." };
+const WV = { id: "waves", cat: "phy", title: "Wave Interference Simulator", desc: "A ripple tank with sources and slits showing interference and diffraction." };
+const APPS = { waves: "WAVESIM", orbit: "ORBITSIM", scope: "SCOPESIM", engine: "ENGINESIM", logic: "LOGICSIM", gearbox: "GEARSIM", plc: "PLCSIM", circuit: "CIRCUITSIM", faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
+const ALL = () => [HS, PS, ES, FL, PL, CB, LS, GS, EN, OS, OR, WV].concat(TOOLS);
 const ICONS = {
   str: '<path d="M5 6h22M5 26h22M10 6v4h12V6M10 26v-4h12v4M16 10v12"/>',
   phy: '<circle cx="16" cy="16" r="3"/><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/>',
@@ -37,7 +41,7 @@ function thumb(id) {
   g.fillStyle = "#0b1022"; g.fillRect(0, 0, 800, 420);
   const tool = TOOLS.find(x => x.id === id);
   if (tool) { const v = defaults(tool); tool.draw ? tool.draw(g, v, tool.compute(v), 1.3) : tool.id === "units" ? unitsArt(g) : checkArt(g); }
-  else id === "logic" ? logicArt(g) : id === "gearbox" ? gearsArt(g) : id === "plc" ? plcArt(g) : id === "circuit" ? boardArt(g) : id === "faultlab" ? labArt(g) : id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
+  else id === "engine" ? engineArt(g) : id === "scope" ? scopeArt(g) : id === "orbit" ? orbitArt(g) : id === "waves" ? wavesArt(g) : id === "logic" ? logicArt(g) : id === "gearbox" ? gearsArt(g) : id === "plc" ? plcArt(g) : id === "circuit" ? boardArt(g) : id === "faultlab" ? labArt(g) : id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
   return cache[id] = c;
 }
 function unitsArt(g) { [["100 bar", 110], ["1450 psi", 210], ["10 MPa", 310]].forEach(([s, y], i) => D.text(g, 400, y, s, [INK, BLUE, RED][i], 56)); }
@@ -49,6 +53,10 @@ function plcArt(g) { D.line(g, 130, 60, 130, 360, INK, 8); D.line(g, 670, 60, 67
 function boardArt(g) { D.poly(g, [[180, 110], [620, 110], [620, 320], [180, 320], [180, 110]], BLUE, 5); D.rect(g, 160, 190, 40, 50, "#0b1022", "#0b1022"); D.line(g, 150, 195, 210, 195, INK, 6); D.line(g, 165, 235, 195, 235, INK, 10); D.circle(g, 400, 110, 46, GOLD, INK); D.line(g, 368, 78, 432, 142, "#0b1022", 4); D.line(g, 432, 78, 368, 142, "#0b1022", 4); D.rect(g, 340, 300, 120, 40, "#14385c", INK); }
 function logicArt(g) { [130, 290].forEach(y => { D.line(g, 130, y, 320, y, BLUE, 5); D.circle(g, 130, y, 24, "#14385c", INK); }); D.poly(g, [[320, 100], [420, 100], [480, 140], [500, 210], [480, 280], [420, 320], [320, 320], [320, 100]], INK, 5); D.line(g, 500, 210, 640, 210, GOLD, 5); D.circle(g, 660, 210, 34, GOLD, INK); D.text(g, 400, 225, "AND", INK, 40); }
 function gearsArt(g) { [[290, 210, 130, 18, BLUE], [520, 210, 90, 12, GOLD]].forEach(([x, y, r, z, c]) => { const pts = []; for (let k = 0; k <= z * 4; k++) { const a = k / (z * 4) * 2 * PI, rr = r + (k % 4 < 2 ? 10 : -10); pts.push([x + rr * Math.cos(a), y + rr * Math.sin(a)]); } D.poly(g, pts, c, 4); D.circle(g, x, y, 18, "#14385c", INK); }); }
+function engineArt(g) { D.line(g, 320, 70, 320, 260, INK, 7); D.line(g, 480, 70, 480, 260, INK, 7); D.line(g, 320, 70, 480, 70, INK, 7); D.rect(g, 326, 130, 148, 60, STEEL, INK); D.line(g, 400, 160, 440, 290, INK, 12); D.line(g, 400, 330, 440, 290, GOLD, 14); D.circle(g, 400, 330, 16, "#0b1022", INK); D.circle(g, 400, 100, 18, GOLD, GOLD); }
+function scopeArt(g) { D.rect(g, 130, 60, 540, 300, "#030712", BLUE); const a = [], b = []; for (let i = 0; i <= 100; i++) { const x = 140 + i * 5.2; a.push([x, 170 - 70 * Math.sin(i / 100 * 4 * PI)]); b.push([x, 260 - 45 * Math.sign(Math.sin(i / 100 * 8 * PI + .01))]); } D.poly(g, a, GOLD, 4); D.poly(g, b, BLUE, 4); }
+function orbitArt(g) { D.circle(g, 400, 210, 34, GOLD, GOLD); [[120, 120, BLUE], [250, 130, INK]].forEach(([a, b, c], k) => { const p = []; for (let i = 0; i <= 60; i++) { const t = i / 60 * 2 * PI; p.push([400 + k * 70 + a * Math.cos(t), 210 + b * Math.sin(t)]); } D.poly(g, p, c, 3); D.circle(g, 400 + k * 70 + a, 210, 12, c, INK); }); }
+function wavesArt(g) { [150, 270].forEach(y => { for (let r = 30; r < 300; r += 45) { const p = []; for (let i = -20; i <= 20; i++) { const t = i / 20 * 1.2; p.push([200 + r * Math.cos(t), y + r * Math.sin(t) * .6]); } D.poly(g, p, r % 90 === 30 ? BLUE : STEEL, 3); } D.circle(g, 200, y, 10, GOLD, GOLD); }); }
 function circuitArt(g) {
   D.rect(g, 250, 40, 300, 70); D.rect(g, 370, 40, 18, 70, INK); D.line(g, 388, 75, 620, 75, INK, 14);
   D.rect(g, 270, 180, 260, 80); D.line(g, 357, 180, 357, 260); D.line(g, 443, 180, 443, 260); D.arrow(g, 300, 252, 300, 188); D.arrow(g, 330, 188, 330, 252);

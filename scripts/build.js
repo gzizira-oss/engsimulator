@@ -7,6 +7,10 @@ const fill = (template, values) => template.replace(/\{\{(\w+)\}\}/g, (m, k) => 
 const trim = s => s.replace(/\n$/, "");
 
 const APPS = {
+  waves: ["waves", ["src/apps/waves/engine.js", "src/apps/waves/ui.js"]],
+  orbit: ["orbit", ["src/apps/orbit/engine.js", "src/apps/orbit/ui.js"]],
+  scope: ["scope", ["src/apps/scope/engine.js", "src/apps/scope/ui.js"]],
+  engine: ["engine", ["src/apps/engine/engine.js", "src/apps/engine/ui.js"]],
   logic: ["logic", ["src/apps/logic/engine.js", "src/apps/logic/ui.js"]],
   gearbox: ["gears", ["src/apps/gears/engine.js", "src/apps/gears/ui.js"]],
   plc: ["plc", ["src/apps/plc/engine.js", "src/apps/plc/ui.js"]],
@@ -25,7 +29,7 @@ const script = [...calculatorFiles().map(read), infoScript(), ...["pro-ui.js", "
 const embed = html => JSON.stringify(html).replace(/<\//g, "<\\/");
 const single = fill(trim(read("src/site/shell.html")), {
   CSS: trim(read("src/styles/main.css")),
-  APPS: `window.LOGICSIM=${embed(apps.logic)};window.GEARSIM=${embed(apps.gearbox)};window.PLCSIM=${embed(apps.plc)};window.CIRCUITSIM=${embed(apps.circuit)};window.FAULTLAB=${embed(apps.faultlab)};window.HYDROSIM=${embed(apps.hydrosim)};window.PNEUSIM=${embed(apps.pneusim)};window.ELECTROSIM=${embed(apps.electrosim)};`,
+  APPS: `window.ENGINESIM=${embed(apps.engine)};window.SCOPESIM=${embed(apps.scope)};window.ORBITSIM=${embed(apps.orbit)};window.WAVESIM=${embed(apps.waves)};window.LOGICSIM=${embed(apps.logic)};window.GEARSIM=${embed(apps.gearbox)};window.PLCSIM=${embed(apps.plc)};window.CIRCUITSIM=${embed(apps.circuit)};window.FAULTLAB=${embed(apps.faultlab)};window.HYDROSIM=${embed(apps.hydrosim)};window.PNEUSIM=${embed(apps.pneusim)};window.ELECTROSIM=${embed(apps.electrosim)};`,
   SCRIPT: script
 });
 fs.rmSync(DIST, { recursive: true, force: true }); fs.mkdirSync(DIST, { recursive: true });
