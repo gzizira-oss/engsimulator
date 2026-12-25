@@ -1,4 +1,9 @@
 {
+ "name": "Pascal's Law",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Pressure applied to an enclosed fluid is transmitted equally in all directions. A small piston can therefore lift a heavy load on a large piston.",
  "formula": "F2 = F1 × A2 ÷ A1. The work is the same on both sides, so the large piston travels less.",
  "tryThis": "Compare the force gain with the distance each piston moves."

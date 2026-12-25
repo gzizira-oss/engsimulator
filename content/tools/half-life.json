@@ -1,4 +1,9 @@
 {
+ "name": "Radioactive Decay",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Radioactive nuclei decay at random, yet a large sample halves in a fixed time.",
  "formula": "N = N0 × (1/2)^(t ÷ T).",
  "tryThis": "Set the elapsed time to three half-lives."

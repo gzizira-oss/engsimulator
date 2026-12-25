@@ -1,4 +1,9 @@
 {
+ "name": "Floor Tile Calculator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Tiles are bought whole, so cuts at the edges create waste.",
  "formula": "Tiles = area ÷ tile area × (1 + waste), rounded up.",
  "tryThis": "Raise the waste to 15 % for a diagonal layout."

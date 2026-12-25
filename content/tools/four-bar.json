@@ -1,4 +1,9 @@
 {
+ "name": "Four-Bar Linkage",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Four links joined by pivots form the basic mechanism behind wipers, pumps and suspensions.",
  "formula": "Grashof rule: a full crank rotation is possible if shortest + longest ≤ the sum of the other two.",
  "tryThis": "Change one link length until the mechanism can no longer turn fully."

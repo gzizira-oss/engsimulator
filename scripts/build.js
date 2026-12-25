@@ -1,6 +1,7 @@
 // builds dist/EngSimulator.html (offline, one file) and dist/site/ (one page per tool)
 const fs = require("fs"), path = require("path");
 const { ROOT, read, calculatorFiles, infoScript } = require("../lib/sources");
+const { settings } = require("../lib/content");
 const buildSite = require("./site");
 const DIST = path.join(ROOT, "dist");
 const fill = (template, values) => template.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in values)) throw new Error("unknown placeholder " + m); return values[k]; });
@@ -27,11 +28,15 @@ for (const [id, [name, scripts]] of Object.entries(APPS)) {
 }
 const script = [...calculatorFiles().map(read), infoScript(), ...["pro-ui.js", "app.js", "fx.js"].map(f => read("src/core/" + f))].join("\n");
 const embed = html => JSON.stringify(html).replace(/<\//g, "<\\/");
+const s = settings(), esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const single = fill(trim(read("src/site/shell.html")), {
+  HERO: esc(s.heroText), HOMEHEADING: esc(s.homeHeading), HOMETEXT: esc(s.homeText),
   CSS: trim(read("src/styles/main.css")),
   APPS: `window.ENGINESIM=${embed(apps.engine)};window.SCOPESIM=${embed(apps.scope)};window.ORBITSIM=${embed(apps.orbit)};window.WAVESIM=${embed(apps.waves)};window.LOGICSIM=${embed(apps.logic)};window.GEARSIM=${embed(apps.gearbox)};window.PLCSIM=${embed(apps.plc)};window.CIRCUITSIM=${embed(apps.circuit)};window.FAULTLAB=${embed(apps.faultlab)};window.HYDROSIM=${embed(apps.hydrosim)};window.PNEUSIM=${embed(apps.pneusim)};window.ELECTROSIM=${embed(apps.electrosim)};`,
   SCRIPT: script
 });
 fs.rmSync(DIST, { recursive: true, force: true }); fs.mkdirSync(DIST, { recursive: true });
 fs.writeFileSync(path.join(DIST, "EngSimulator.html"), single);
-buildSite({ single, apps, script, base: process.argv[2] || process.env.SITE_URL, out: path.join(DIST, "site") });
+// the website also shows uploaded images; the single offline file keeps the drawn thumbnails
+const siteScript = script.replace(infoScript(), () => infoScript({ images: true }));
+buildSite({ single, apps, script: siteScript, base: process.argv[2] || process.env.SITE_URL, out: path.join(DIST, "site") });

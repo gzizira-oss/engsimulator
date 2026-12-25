@@ -1,4 +1,9 @@
 {
+ "name": "Ohm's Law and Power",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Ohm's law links voltage, current and resistance. Power shows how fast energy is used.",
  "formula": "I = U ÷ R and P = U × I.",
  "tryThis": "Estimate the monthly cost of a heater."

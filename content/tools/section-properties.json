@@ -1,4 +1,9 @@
 {
+ "name": "Section Properties",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "The shape of a section matters as much as its area: material far from the neutral axis resists bending best.",
  "formula": "Rectangle: I = b h³ ÷ 12. Section modulus W = I ÷ (h ÷ 2).",
  "tryThis": "Compare a solid rectangle with an I section of the same height."

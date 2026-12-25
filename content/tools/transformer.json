@@ -1,4 +1,9 @@
 {
+ "name": "Ideal Transformer",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A transformer changes AC voltage through the turns ratio of two coils on a shared core.",
  "formula": "V1 ÷ V2 = N1 ÷ N2. Current follows the inverse ratio.",
  "tryThis": "Step the voltage down and compare the two currents."

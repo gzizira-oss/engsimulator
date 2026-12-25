@@ -1,4 +1,9 @@
 {
+ "name": "Standing Waves on a String",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A string fixed at both ends vibrates only in whole numbers of half wavelengths.",
  "formula": "f = n ÷ (2L) × √(T ÷ μ).",
  "tryThis": "Quadruple the tension to double the pitch."

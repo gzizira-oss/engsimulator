@@ -1,4 +1,9 @@
 {
+ "name": "Gear Train",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Meshing gears exchange speed for torque. The ratio depends only on the number of teeth.",
  "formula": "Speed ratio = driven teeth ÷ driver teeth. Output torque rises by the same ratio, less losses.",
  "tryThis": "Add an idler stage and check the direction of rotation."

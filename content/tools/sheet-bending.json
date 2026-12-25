@@ -1,4 +1,9 @@
 {
+ "name": "Sheet Metal Bend Allowance",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Bent metal stretches on the outside, so the flat blank is shorter than the sum of the outside flanges.",
  "formula": "Bend allowance = angle in radians × (R + K × T).",
  "tryThis": "Change the K factor and see the effect on the blank length."

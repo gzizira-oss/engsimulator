@@ -1,0 +1,67 @@
+[
+ {
+  "id": "about",
+  "title": "About EngSimulator",
+  "description": "What EngSimulator is, who it is for and how its models work.",
+  "sections": [
+   {
+    "heading": "What it is",
+    "text": "EngSimulator is a free collection of interactive engineering simulators: circuit builders for hydraulics, pneumatics and electro-pneumatics, and calculators for mechanics, strength of materials, fluids, thermal, electricity, physics and workshop practice, plus everyday calculators for construction, solar energy, finance and cars."
+   },
+   {
+    "heading": "Who it is for",
+    "text": "Students, apprentices, trainers and technicians who want to see how a value changes a result."
+   },
+   {
+    "heading": "How the models work",
+    "text": "Each tool uses standard textbook relations in a deliberately simplified form. The key relation is shown on every tool page so that you can check it by hand."
+   },
+   {
+    "heading": "Offline use",
+    "text": "After a first visit on a secure connection, most browsers can reopen the site without a network and let you install it like an app."
+   }
+  ]
+ },
+ {
+  "id": "privacy",
+  "title": "Privacy",
+  "description": "What data EngSimulator keeps and where it stays.",
+  "sections": [
+   {
+    "heading": "Your data",
+    "text": "EngSimulator has no accounts, no analytics and no advertising trackers."
+   },
+   {
+    "heading": "What is stored",
+    "text": "Your last inputs, favorites, recently used tools and saved circuits are kept in your browser's local storage. They are not sent to us. Clearing your browser data removes them."
+   },
+   {
+    "heading": "Shared links",
+    "text": "A link created with Copy link contains the input values of that calculation. Anyone who receives it can read them."
+   },
+   {
+    "heading": "Hosting",
+    "text": "The company that hosts the website may record technical logs such as IP addresses, under its own policy."
+   }
+  ]
+ },
+ {
+  "id": "disclaimer",
+  "title": "Disclaimer",
+  "description": "Limits of use of the simulators and calculators.",
+  "sections": [
+   {
+    "heading": "Learning tools",
+    "text": "The simulators are provided for education and preliminary estimates, without any warranty of accuracy or fitness for a purpose."
+   },
+   {
+    "heading": "Not for design approval",
+    "text": "Do not use a result as the only basis for designing, repairing or operating real equipment. Check manufacturer data and applicable standards, and have safety critical work verified by a qualified person."
+   },
+   {
+    "heading": "Working on equipment",
+    "text": "Before working on hydraulic, pneumatic or electrical equipment, isolate it, release stored energy and secure loads."
+   }
+  ]
+ }
+]

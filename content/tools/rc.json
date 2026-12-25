@@ -1,4 +1,9 @@
 {
+ "name": "RC Circuit",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A capacitor charges through a resistor along an exponential curve.",
  "formula": "Time constant τ = R × C. After 5τ the capacitor is almost fully charged.",
  "tryThis": "Double R, then double C, and compare."

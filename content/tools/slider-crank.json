@@ -1,4 +1,9 @@
 {
+ "name": "Slider-Crank",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "The slider-crank converts rotation into reciprocating motion, as in an engine or a piston pump.",
  "formula": "Stroke = twice the crank radius. A longer connecting rod gives motion closer to a sine wave.",
  "tryThis": "Shorten the rod and compare the acceleration at both dead centres."

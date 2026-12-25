@@ -1,4 +1,9 @@
 {
+ "name": "Accumulator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A gas-charged accumulator stores hydraulic energy by compressing nitrogen. It supplies peak flow, absorbs shocks or holds pressure.",
  "formula": "Gas law: p × V^n = constant, with n near 1 for slow cycles and 1.4 for fast ones.",
  "tryThis": "Change the precharge pressure and watch the usable oil volume."

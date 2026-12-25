@@ -1,4 +1,9 @@
 {
+ "name": "Rolling Bearing Life",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Rolling bearings fail by fatigue, so their life is rated statistically.",
  "formula": "L10 = (C ÷ P)^p million revolutions, p = 3 for ball and 10/3 for roller bearings.",
  "tryThis": "Double the load and see the life divide by about eight."

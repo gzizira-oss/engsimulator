@@ -1,4 +1,9 @@
 {
+ "name": "Four-Stroke Engine Simulator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A four-stroke engine takes in mixture, compresses it, burns it and pushes it out over two turns of the crankshaft.",
  "formula": "Ideal efficiency = 1 − 1 ÷ CR^0.4, with CR the compression ratio.",
  "tryThis": "Drag the crank angle to 360° and watch the pressure jump at the spark."

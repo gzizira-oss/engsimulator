@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.16.0
+- Editing dashboard (Pages CMS): descriptions, pictures, home page text, contact email and text pages can be changed without touching code.
+
 ## 0.15.0
 - Four-Stroke Engine, Oscilloscope, Gravity and Orbit, and Wave Interference simulators.
 

@@ -1,4 +1,9 @@
 {
+ "name": "Doppler Effect",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Waves bunch up in front of a moving source and stretch out behind it.",
  "formula": "f' = f × c ÷ (c − v) when approaching.",
  "tryThis": "Make the source move away and listen to the values drop."

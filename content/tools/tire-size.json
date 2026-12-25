@@ -1,4 +1,9 @@
 {
+ "name": "Tire Size Calculator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A tire code such as 205/55R16 gives the width, the sidewall height as a share of the width and the rim diameter.",
  "formula": "Diameter = rim × 25.4 + 2 × width × aspect ratio.",
  "tryThis": "Try plus sizing: a larger rim with a lower profile keeps the diameter close."

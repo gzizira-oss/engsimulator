@@ -1,4 +1,9 @@
 {
+ "name": "LED Resistor",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "An LED needs a series resistor to limit its current.",
  "formula": "R = (supply voltage − LED forward voltage) ÷ current.",
  "tryThis": "Change the LED colour and see the forward voltage change."

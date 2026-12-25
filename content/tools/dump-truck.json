@@ -1,4 +1,9 @@
 {
+ "name": "Dump Truck Tipping",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "The tipping cylinder needs its greatest force at the start, when the load is level and the lever arm is poor.",
  "formula": "Moments about the hinge: cylinder force × lever arm = weight × horizontal distance of the centre of mass.",
  "tryThis": "Move the centre of mass rearward and follow the force curve."

@@ -1,4 +1,9 @@
 {
+ "name": "PLC Ladder Logic Simulator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A PLC reads its inputs, solves the ladder rungs from top to bottom and updates the outputs, again and again. Contacts in series act as AND, parallel branches as OR.",
  "formula": "Seal-in circuit: Q = (Start OR Q) AND NOT Stop.",
  "tryThis": "Load Motor start / stop, press I0.0 once and watch the output hold itself. Then press I0.1."

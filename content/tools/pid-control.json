@@ -1,4 +1,9 @@
 {
+ "name": "PID Controller Tuning",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A PID controller corrects a process using the present error, its history and its rate of change.",
  "formula": "u = Kp e + Ki ∫e dt − Kd dy/dt.",
  "tryThis": "Start with Kp alone, add Ki to remove the offset, then Kd to damp overshoot."

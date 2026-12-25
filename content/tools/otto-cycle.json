@@ -1,4 +1,9 @@
 {
+ "name": "Otto Cycle Engine",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "The Otto cycle models a petrol engine with two adiabatic and two constant volume processes.",
  "formula": "Ideal efficiency = 1 − 1 ÷ r^(γ − 1), where r is the compression ratio.",
  "tryThis": "Raise the compression ratio and watch efficiency."

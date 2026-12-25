@@ -1,4 +1,9 @@
 {
+ "name": "Compressor and Air Receiver",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "The receiver stores compressed air so the compressor does not start too often and peaks in demand are covered.",
  "formula": "Volume depends on air demand, allowed pressure band and number of starts per hour.",
  "tryThis": "Widen the pressure band and watch the required tank shrink."

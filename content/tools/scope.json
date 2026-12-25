@@ -1,4 +1,9 @@
 {
+ "name": "Oscilloscope Simulator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "An oscilloscope draws voltage against time. In XY mode one channel moves the dot sideways and the other up and down.",
  "formula": "Sine RMS = peak ÷ √2. Period = 1 ÷ frequency.",
  "tryThis": "In XY mode set both channels to 100 Hz sine and shift one by 90°."

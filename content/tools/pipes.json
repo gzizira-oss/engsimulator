@@ -1,4 +1,9 @@
 {
+ "name": "Pipe Sizing",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Oil velocity in a line decides pressure loss, noise and heating. The Reynolds number tells whether the flow is laminar or turbulent.",
  "formula": "Velocity = flow ÷ pipe area. Pressure loss follows the Darcy-Weisbach equation.",
  "tryThis": "Reduce the inner diameter by a quarter and see how sharply the pressure loss climbs."

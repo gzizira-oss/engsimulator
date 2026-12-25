@@ -1,4 +1,9 @@
 {
+ "name": "Hydraulic Brake System",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "The pedal lever and booster multiply the driver's force, the master cylinder turns it into line pressure and the calipers clamp the discs.",
  "formula": "Brake torque = 2 × friction coefficient × clamp force × effective radius.",
  "tryThis": "Increase the caliper piston diameter and watch the torque and stopping distance."

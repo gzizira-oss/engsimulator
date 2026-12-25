@@ -1,4 +1,9 @@
 {
+ "name": "Concrete Calculator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Concrete is ordered by volume. A slab volume is length times width times thickness, plus an allowance for waste and uneven ground.",
  "formula": "V = length × width × thickness. Cement mass = V × cement content.",
  "tryThis": "Increase the thickness from 10 to 15 cm and see how many more bags you need."

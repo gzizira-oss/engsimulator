@@ -1,4 +1,9 @@
 {
+ "name": "Pump and Motor",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A pump turns shaft power into flow and a hydraulic motor turns flow back into rotation. Volumetric and mechanical efficiencies account for leakage and friction.",
  "formula": "Flow = displacement × speed × volumetric efficiency. Torque = displacement × pressure difference ÷ 2π.",
  "tryThis": "Double the motor displacement: torque rises while speed falls."

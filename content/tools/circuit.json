@@ -1,4 +1,9 @@
 {
+ "name": "Electric Circuit Builder",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Current flows only around a closed loop. Parts in series share the current, parts in parallel share the voltage.",
  "formula": "Ohm's law: V = I × R. Power: P = V × I.",
  "tryThis": "Load Parallel lamps, close the switch and compare the battery current with one lamp removed."

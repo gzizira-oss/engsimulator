@@ -1,4 +1,9 @@
 {
+ "name": "Buoyancy and Archimedes",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A body in a fluid is pushed up by the weight of the fluid it displaces.",
  "formula": "Buoyant force = fluid density × submerged volume × g.",
  "tryThis": "Move the block from water to a denser fluid."

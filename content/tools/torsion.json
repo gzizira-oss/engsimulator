@@ -1,4 +1,9 @@
 {
+ "name": "Shaft Torsion",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A shaft carrying torque twists and is most stressed at its surface, so hollow shafts save weight efficiently.",
  "formula": "τ = T r ÷ J and θ = T L ÷ (G J).",
  "tryThis": "Bore out the centre and see how little the stress rises at first."

@@ -1,4 +1,9 @@
 {
+ "name": "FRL Unit Sizing",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A filter, regulator and lubricator unit prepares compressed air. Too small a port causes a large pressure drop at peak demand.",
  "formula": "Design flow = peak demand × (1 + safety margin).",
  "tryThis": "Add margin and see when the next port size is needed."

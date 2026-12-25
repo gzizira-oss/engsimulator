@@ -14,6 +14,8 @@ const OR = { id: "orbit", cat: "phy", title: "Gravity and Orbit Simulator", desc
 const WV = { id: "waves", cat: "phy", title: "Wave Interference Simulator", desc: "A ripple tank with sources and slits showing interference and diffraction." };
 const APPS = { waves: "WAVESIM", orbit: "ORBITSIM", scope: "SCOPESIM", engine: "ENGINESIM", logic: "LOGICSIM", gearbox: "GEARSIM", plc: "PLCSIM", circuit: "CIRCUITSIM", faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
 const ALL = () => [HS, PS, ES, FL, PL, CB, LS, GS, EN, OS, OR, WV].concat(TOOLS);
+if (typeof OVERRIDES !== "undefined") ALL().forEach(x => Object.assign(x, OVERRIDES[x.id]));
+const escText = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const ICONS = {
   str: '<path d="M5 6h22M5 26h22M10 6v4h12V6M10 26v-4h12v4M16 10v12"/>',
   phy: '<circle cx="16" cy="16" r="3"/><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/>',
@@ -32,7 +34,7 @@ const BLURB = { str: "Stress, torsion, springs, bearings and welds.", phy: "Opti
 const icon = c => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[c]}</svg>`;
 const LINK = id => window.SLUGS ? (id ? window.SLUGS[id] || id : "index") + ".html" : "#" + id;
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const card = x => `<a class="card" href="${LINK(x.id)}"><canvas class="thumb" data-t="${x.id}" width="400" height="210" aria-hidden="true"></canvas><span class="body"><b>${x.title}</b><span>${x.desc}</span><em>Simulate →</em></span></a>`;
+const card = x => `<a class="card" href="${LINK(x.id)}">${x.image ? `<img class="thumb" src="${x.image}" alt="" loading="lazy">` : `<canvas class="thumb" data-t="${x.id}" width="400" height="210" aria-hidden="true"></canvas>`}<span class="body"><b>${x.title}</b><span>${escText(x.desc)}</span><em>Simulate →</em></span></a>`;
 const defaults = tool => { const v = {}; tool.inputs.forEach(i => v[i.k] = i.val !== undefined ? i.val : (typeof i.opts === "function" ? i.opts(v) : i.opts)[0][0]); return v; };
 const cache = {};
 function thumb(id) {
@@ -89,7 +91,7 @@ function route() {
   window.scrollTo(0, 0);
   if (list) { view.innerHTML = `<nav class="crumbs"><a href="#">Home</a> / ${cat ? CATS[cat] : "Library"}</nav>` + (cat ? [cat] : Object.keys(CATS)).map(c => section(c, ALL().filter(x => x.cat === c))).join(""); return paint(view); }
   if (!tool) return;
-  const crumbs = `<nav class="crumbs"><a href="#">Home</a> / <a href="#cat-${tool.cat}">${CATS[tool.cat]}</a> / ${tool.title}</nav><h1 class="tt">${tool.title}</h1><p class="desc">${tool.desc}</p>`;
+  const crumbs = `<nav class="crumbs"><a href="#">Home</a> / <a href="#cat-${tool.cat}">${CATS[tool.cat]}</a> / ${tool.title}</nav><h1 class="tt">${tool.title}</h1><p class="desc">${escText(tool.desc)}</p>${tool.details ? `<p class="details">${escText(tool.details)}</p>` : ""}`;
   if (APPS[id]) { view.innerHTML = crumbs + `<iframe title="${tool.title}" allow="downloads"></iframe>`; view.querySelector("iframe").srcdoc = window[APPS[id]]; Pro.toolPage(id); return; }
   cur = tool; vals = defaults(tool);
   try { Object.assign(vals, JSON.parse(localStorage.getItem("engsimulator-" + id)) || {}); } catch (e) {}

@@ -1,4 +1,9 @@
 {
+ "name": "Vernier Caliper",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A vernier caliper reads fractions of a millimetre by lining up a second sliding scale.",
  "formula": "Reading = main scale value + matching vernier line × resolution.",
  "tryThis": "Practise until you can read a value without looking at the answer."

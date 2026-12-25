@@ -1,4 +1,9 @@
 {
+ "name": "Brick and Block Calculator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Each brick covers its own face plus one mortar joint along its length and height.",
  "formula": "Bricks per m² = 1 ÷ ((length + joint) × (height + joint)).",
  "tryThis": "Change to 390 × 190 mm blocks and compare the count."

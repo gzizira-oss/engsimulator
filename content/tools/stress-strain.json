@@ -1,4 +1,9 @@
 {
+ "name": "Tensile Test (Stress-Strain)",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A tensile test shows elastic behaviour up to yield, then permanent deformation, then fracture.",
  "formula": "Stress = force ÷ area. Strain = elongation ÷ length. E = stress ÷ strain in the elastic range.",
  "tryThis": "Load the bar past yield and compare steel with aluminium."

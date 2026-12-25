@@ -1,4 +1,9 @@
 {
+ "name": "Three-Phase Power",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Three phase power uses three voltages 120° apart and delivers steady power to motors.",
  "formula": "P = √3 × line voltage × line current × power factor.",
  "tryThis": "Lower the power factor and compare apparent and active power."

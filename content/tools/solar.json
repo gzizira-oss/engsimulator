@@ -1,4 +1,9 @@
 {
+ "name": "Solar Panel Calculator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A solar array must produce your daily energy during the equivalent hours of full sun, after system losses.",
  "formula": "Array power = daily energy ÷ (peak sun hours × efficiency).",
  "tryThis": "Compare 3 and 6 peak sun hours to see the effect of location and season."

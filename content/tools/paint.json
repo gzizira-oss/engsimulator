@@ -1,4 +1,9 @@
 {
+ "name": "Paint Calculator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Paint quantity depends on the surface, the number of coats and the coverage printed on the can.",
  "formula": "Litres = (perimeter × height − openings) × coats ÷ coverage.",
  "tryThis": "Set coverage to 8 m²/L, typical of rough walls, and compare."

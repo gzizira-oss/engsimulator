@@ -1,4 +1,9 @@
 {
+ "name": "Helical Compression Spring",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A coil spring stores energy by twisting its wire. Stiffness depends strongly on wire diameter.",
  "formula": "k = G d⁴ ÷ (8 D³ n).",
  "tryThis": "Increase the wire diameter by 1 mm and compare the spring rate."

@@ -1,0 +1,55 @@
+# Editing dashboard (https://app.pagescms.org). Every field saved in content/ must be listed here.
+media:
+  input: content/uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: Home page and settings
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: heroText, label: Text under the logo, type: string, required: true }
+      - { name: heroImage, label: Home page picture (optional), type: image }
+      - { name: heroImageAlt, label: Picture description (for blind visitors and Google), type: string }
+      - { name: homeHeading, label: Bottom section title, type: string, required: true }
+      - { name: homeText, label: Bottom section text, type: text, required: true }
+      - { name: contactEmail, label: Contact email (shown in the footer), type: string }
+      - { name: shareImage, label: Picture used when the site is shared (1200 x 630), type: image }
+
+  - name: simulators
+    label: Simulators
+    type: collection
+    path: content/tools
+    format: json
+    filename: "{primary}.json"
+    operations: { create: false, rename: false, delete: false }
+    view: { primary: name, fields: [name] }
+    fields:
+      - { name: name, label: Simulator, type: string, readonly: true }
+      - { name: description, label: Short description (leave empty to keep the built-in one), type: text }
+      - { name: image, label: Picture (replaces the drawn thumbnail), type: image }
+      - { name: imageAlt, label: Picture description, type: string }
+      - { name: details, label: Longer description (shown on the simulator page), type: text }
+      - { name: principle, label: How it works, type: text, required: true }
+      - { name: formula, label: Key relation, type: text, required: true }
+      - { name: tryThis, label: Try this, type: text, required: true }
+
+  - name: pages
+    label: Text pages (About, Privacy, Terms)
+    type: file
+    path: content/pages.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: "Address (small letters and hyphens, do not change once published)", type: string, required: true }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Summary for search engines, type: string }
+      - name: sections
+        label: Sections
+        type: object
+        list: true
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: text }

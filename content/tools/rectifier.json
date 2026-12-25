@@ -1,4 +1,9 @@
 {
+ "name": "Rectifier and Filter",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Diodes turn AC into pulsing DC and a capacitor smooths it.",
  "formula": "Ripple ≈ load current ÷ (ripple frequency × capacitance).",
  "tryThis": "Compare half-wave and full-wave ripple."

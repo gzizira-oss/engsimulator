@@ -1,4 +1,9 @@
 {
+ "name": "Mass-Spring-Damper",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A mass on a spring with a damper shows natural frequency, resonance and damping.",
  "formula": "Natural frequency = √(k ÷ m) ÷ 2π. Damping ratio = c ÷ (2√(km)).",
  "tryThis": "Drive the system near its natural frequency with little damping."

@@ -1,4 +1,9 @@
 {
+ "name": "Gear Train Simulator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Meshing gears turn in opposite directions. The speed falls and the torque rises in proportion to the tooth ratio, less the losses.",
  "formula": "Stage ratio = driven teeth ÷ driver teeth. Total ratio = product of the stage ratios.",
  "tryThis": "Add a third stage and compare the output torque and direction."

@@ -1,4 +1,9 @@
 {
+ "name": "Hydraulic Hose Sizing",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Hose bore is chosen from the flow and a recommended velocity, which is highest for pressure lines and lowest for suction lines.",
  "formula": "d = √(4Q ÷ (π × v)).",
  "tryThis": "Switch from a pressure line to a suction line and compare the dash sizes."

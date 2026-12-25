@@ -1,4 +1,9 @@
 {
+ "name": "Directional Valve Explorer",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "A 4/3 valve has four ports and three positions. The centre position decides what happens to the pump and the cylinder when no solenoid is energised.",
  "formula": "P is pressure, T is tank, A and B go to the actuator.",
  "tryThis": "Compare closed, tandem, open and float centres."

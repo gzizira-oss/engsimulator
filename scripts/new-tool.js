@@ -10,5 +10,5 @@ write(`src/tools/${cat}/${id}.js`, `TOOLS.push({ id: ${JSON.stringify(id)}, cat:
   compute(v) { return { out: [["Result", v.x * 2, "unit"]] }; },
   draw(g, v, r) { D.text(g, 400, 210, fmt(r.out[0][1]), INK, 40); } });
 `);
-write(`content/tools/${id}.json`, JSON.stringify({ principle: "TODO", formula: "TODO", tryThis: "TODO" }, null, 1) + "\n");
+write(`content/tools/${id}.json`, JSON.stringify({ name: title, description: "", image: "", imageAlt: "", details: "", principle: "TODO", formula: "TODO", tryThis: "TODO" }, null, 1) + "\n");
 console.log(`Now write the calculation, the three texts, and add at least one case with its source to tests/reference/${cat}.json.`);

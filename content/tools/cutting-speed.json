@@ -1,4 +1,9 @@
 {
+ "name": "Cutting Speed and Feed",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Cutting speed sets the spindle speed for a given diameter, and feed per tooth sets the table feed.",
  "formula": "n = 1000 Vc ÷ (π D). Feed = n × teeth × feed per tooth.",
  "tryThis": "Halve the tool diameter and compare the speed."

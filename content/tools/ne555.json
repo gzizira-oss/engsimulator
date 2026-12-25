@@ -1,4 +1,9 @@
 {
+ "name": "NE555 Astable Timer",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "In astable mode the NE555 produces a square wave set by two resistors and one capacitor.",
  "formula": "f ≈ 1.44 ÷ ((R1 + 2 R2) × C).",
  "tryThis": "Change R2 and watch frequency and duty cycle."

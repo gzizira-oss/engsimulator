@@ -1,4 +1,9 @@
 {
+ "name": "Engine Displacement Calculator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "Displacement is the volume swept by all pistons between bottom and top dead centre.",
  "formula": "Displacement = π ÷ 4 × bore² × stroke × cylinders.",
  "tryThis": "Keep the displacement and compare a long stroke with a wide bore."

@@ -1,4 +1,9 @@
 {
+ "name": "Inclined Plane and Friction",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
  "principle": "On a slope, gravity splits into a component along the surface and one pressing into it. Friction opposes sliding.",
  "formula": "The block slides when tan θ exceeds the friction coefficient.",
  "tryThis": "Raise the angle slowly until the block starts to move."
