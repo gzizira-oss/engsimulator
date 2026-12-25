@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.0
+- Logic Circuit Simulator (gates, wiring, truth table, latches) and animated Gear Train Simulator.
+
 ## 0.13.0
 - PLC Ladder Logic Simulator (contacts, parallel branches, timers, counters, editor) and Electric Circuit Builder (DC, animated current).
 

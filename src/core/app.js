@@ -6,8 +6,10 @@ const ES = { id: "electrosim", cat: "pne", title: "Electro-Pneumatic Builder", d
 const FL = { id: "faultlab", cat: "hyd", title: "Troubleshooting Lab", desc: "Find the hidden fault in a hydraulic circuit with as few measurements as possible." };
 const PL = { id: "plc", cat: "elec", title: "PLC Ladder Logic Simulator", desc: "Write ladder rungs with contacts, timers and counters, then run them with live inputs." };
 const CB = { id: "circuit", cat: "elec", title: "Electric Circuit Builder", desc: "Place batteries, switches, lamps and resistors and watch the current flow." };
-const APPS = { plc: "PLCSIM", circuit: "CIRCUITSIM", faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
-const ALL = () => [HS, PS, ES, FL, PL, CB].concat(TOOLS);
+const LS = { id: "logic", cat: "elec", title: "Logic Circuit Simulator", desc: "Wire AND, OR, NOT and XOR gates, flip switches and read the truth table." };
+const GS = { id: "gearbox", cat: "mec", title: "Gear Train Simulator", desc: "Animated compound gear train with ratio, speed, torque and power." };
+const APPS = { logic: "LOGICSIM", gearbox: "GEARSIM", plc: "PLCSIM", circuit: "CIRCUITSIM", faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
+const ALL = () => [HS, PS, ES, FL, PL, CB, LS, GS].concat(TOOLS);
 const ICONS = {
   str: '<path d="M5 6h22M5 26h22M10 6v4h12V6M10 26v-4h12v4M16 10v12"/>',
   phy: '<circle cx="16" cy="16" r="3"/><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/>',
@@ -35,7 +37,7 @@ function thumb(id) {
   g.fillStyle = "#0b1022"; g.fillRect(0, 0, 800, 420);
   const tool = TOOLS.find(x => x.id === id);
   if (tool) { const v = defaults(tool); tool.draw ? tool.draw(g, v, tool.compute(v), 1.3) : tool.id === "units" ? unitsArt(g) : checkArt(g); }
-  else id === "plc" ? plcArt(g) : id === "circuit" ? boardArt(g) : id === "faultlab" ? labArt(g) : id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
+  else id === "logic" ? logicArt(g) : id === "gearbox" ? gearsArt(g) : id === "plc" ? plcArt(g) : id === "circuit" ? boardArt(g) : id === "faultlab" ? labArt(g) : id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
   return cache[id] = c;
 }
 function unitsArt(g) { [["100 bar", 110], ["1450 psi", 210], ["10 MPa", 310]].forEach(([s, y], i) => D.text(g, 400, y, s, [INK, BLUE, RED][i], 56)); }
@@ -45,6 +47,8 @@ function ladderArt(g) { D.line(g, 150, 40, 150, 380, RED, 8); D.line(g, 650, 40,
 function labArt(g) { [["150 bar", "?"], ["55 mm/s", "?"], ["30 L/min", "?"]].forEach(([s, m], i) => { const y = 120 + i * 95; D.rect(g, 190, y - 48, 420, 70, "#14385c", BLUE); D.text(g, 350, y, s, INK, 40); D.text(g, 550, y, m, GOLD, 44); }); }
 function plcArt(g) { D.line(g, 130, 60, 130, 360, INK, 8); D.line(g, 670, 60, 670, 360, INK, 8); [130, 280].forEach((y, i) => { const c = i ? STEEL : GOLD; D.line(g, 130, y, 670, y, c, 5); [260, 400].forEach(x => { D.rect(g, x - 16, y - 30, 32, 60, "#0b1022", "#0b1022"); D.line(g, x - 16, y - 28, x - 16, y + 28, INK, 6); D.line(g, x + 16, y - 28, x + 16, y + 28, INK, 6); }); D.circle(g, 570, y, 40, "#0b1022", c); D.text(g, 570, y + 10, "Q0." + i, c, 26); }); }
 function boardArt(g) { D.poly(g, [[180, 110], [620, 110], [620, 320], [180, 320], [180, 110]], BLUE, 5); D.rect(g, 160, 190, 40, 50, "#0b1022", "#0b1022"); D.line(g, 150, 195, 210, 195, INK, 6); D.line(g, 165, 235, 195, 235, INK, 10); D.circle(g, 400, 110, 46, GOLD, INK); D.line(g, 368, 78, 432, 142, "#0b1022", 4); D.line(g, 432, 78, 368, 142, "#0b1022", 4); D.rect(g, 340, 300, 120, 40, "#14385c", INK); }
+function logicArt(g) { [130, 290].forEach(y => { D.line(g, 130, y, 320, y, BLUE, 5); D.circle(g, 130, y, 24, "#14385c", INK); }); D.poly(g, [[320, 100], [420, 100], [480, 140], [500, 210], [480, 280], [420, 320], [320, 320], [320, 100]], INK, 5); D.line(g, 500, 210, 640, 210, GOLD, 5); D.circle(g, 660, 210, 34, GOLD, INK); D.text(g, 400, 225, "AND", INK, 40); }
+function gearsArt(g) { [[290, 210, 130, 18, BLUE], [520, 210, 90, 12, GOLD]].forEach(([x, y, r, z, c]) => { const pts = []; for (let k = 0; k <= z * 4; k++) { const a = k / (z * 4) * 2 * PI, rr = r + (k % 4 < 2 ? 10 : -10); pts.push([x + rr * Math.cos(a), y + rr * Math.sin(a)]); } D.poly(g, pts, c, 4); D.circle(g, x, y, 18, "#14385c", INK); }); }
 function circuitArt(g) {
   D.rect(g, 250, 40, 300, 70); D.rect(g, 370, 40, 18, 70, INK); D.line(g, 388, 75, 620, 75, INK, 14);
   D.rect(g, 270, 180, 260, 80); D.line(g, 357, 180, 357, 260); D.line(g, 443, 180, 443, 260); D.arrow(g, 300, 252, 300, 188); D.arrow(g, 330, 188, 330, 252);

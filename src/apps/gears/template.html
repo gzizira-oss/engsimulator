@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gear Train Simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>Gear Train Simulator</h1><select id="preset" aria-label="Presets"></select><button type="button" data-do="run">⏸ Pause</button></header>
+<main>
+<section><h2>Input</h2>
+<label>Speed: <b id="rpm-v"></b> rpm<input id="rpm" type="range" min="50" max="3000" step="10" value="1500"></label>
+<label>Torque: <b id="torque-v"></b> N·m<input id="torque" type="range" min="1" max="200" value="20"></label>
+<label>Efficiency per stage: <b id="eta-v"></b> %<input id="eta" type="range" min="80" max="100" value="97"></label>
+<div id="stages"></div><div class="bar"><button type="button" data-do="add">+ Stage</button><button type="button" data-do="remove">− Stage</button></div></section>
+<section><svg id="view" role="img" aria-label="Animated gear train"></svg><p class="hint">Animation slowed down. Colours mark the meshing pairs; gears drawn on the same centre share a shaft.</p></section>
+<section><h2>Results</h2><dl id="readings" aria-live="polite"></dl></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>

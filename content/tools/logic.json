@@ -1,0 +1,5 @@
+{
+ "principle": "Logic gates combine signals that are either 0 or 1. A truth table lists the outputs for every combination of inputs.",
+ "formula": "Half adder: Sum = A XOR B, Carry = A AND B.",
+ "tryThis": "Load SR latch, pulse the top switch, then the bottom one, and watch the lamps remember the last pulse."
+}

@@ -145,3 +145,25 @@ test("circuit: power from the battery equals the power used", () => {
   const used = parts.reduce((s, p, i) => s + (p.type === "battery" ? r[i].i ** 2 * .1 : r[i].p), 0);
   near(used, 12 * r[parts.findIndex(p => p.type === "battery")].i, 1e-3);
 });
+
+const LG = new Function("module", read("src/apps/logic/engine.js") + "\nreturn module.exports;")({});
+test("logic: half and full adder truth tables add their inputs", () => {
+  for (const name of ["Half adder", "Full adder"]) {
+    const c = LG.LG_EXAMPLES[name];
+    for (const row of LG.lgTable(c.nodes, c.wires)) assert.strictEqual(row.out[0] + 2 * row.out[1], row.in.filter(Boolean).length, name);
+  }
+});
+test("logic: the SR latch remembers the last pulse and has no truth table", () => {
+  const c = JSON.parse(JSON.stringify(LG.LG_EXAMPLES["SR latch"])), values = {};
+  const pulse = i => { c.nodes[i].on = true; LG.lgSolve(c.nodes, c.wires, values); c.nodes[i].on = false; return LG.lgSolve(c.nodes, c.wires, values); };
+  pulse(0); assert.deepStrictEqual([values[5], values[6]], [false, true]);
+  const r = pulse(1); assert.deepStrictEqual([values[5], values[6]], [true, false]); assert.ok(r.stable);
+  assert.strictEqual(LG.lgTable(c.nodes, c.wires), null);
+});
+const GT = new Function("module", read("src/apps/gears/engine.js") + "\nreturn module.exports;")({});
+test("gear train: ratio, direction, torque and power balance", () => {
+  const g = GT.gearTrain([[15, 45], [18, 54]], 1500, 20, 100);
+  near(g.ratio, 9, 1e-9); near(g.rpm, 1500 / 9, 1e-9); near(g.torque, 180, 1e-9); near(g.powerOut, g.powerIn, 1e-6);
+  const lossy = GT.gearTrain([[20, 40]], 1000, 10, 90);
+  assert.ok(lossy.rpm < 0); near(lossy.powerOut / lossy.powerIn, .9, 1e-9);
+});
