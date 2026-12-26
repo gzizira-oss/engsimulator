@@ -1,0 +1,10 @@
+{
+ "name": "Robot Arm Simulator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
+ "principle": "Forward kinematics finds the tool position from the joint angles. Inverse kinematics finds the joint angles for a wanted position, often with two solutions: elbow up and elbow down.",
+ "formula": "Elbow angle: cos θ2 = (x² + y² − a² − b²) ÷ (2ab), for the wrist point (x, y).",
+ "tryThis": "Teach three points, run the program and watch the path: joint moves do not follow straight lines."
+}

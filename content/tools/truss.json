@@ -1,0 +1,10 @@
+{
+ "name": "Truss and Bridge Builder",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
+ "principle": "In a truss with pinned joints and loads at the joints, each member only pulls (tension) or pushes (compression). Slender members in compression can buckle long before the steel yields.",
+ "formula": "At every joint the forces sum to zero. Buckling load (Euler, pinned ends) = π² × E × I ÷ L².",
+ "tryThis": "Compare the Pratt and Howe bridges: which one puts the long diagonals in compression?"
+}

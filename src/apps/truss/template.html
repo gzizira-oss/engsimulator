@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truss and Bridge Builder</title><style>{{CSS}}</style></head><body>
+<header><h1>Truss and Bridge Builder</h1><label class="inline">Example <select id="preset"><option value="pratt">Pratt bridge</option><option value="howe">Howe bridge</option><option value="warren">Warren bridge</option><option value="roof">Roof truss</option><option value="blank">Empty grid</option></select></label></header>
+<main>
+<section><div class="bar"><button type="button" data-mode="member" aria-pressed="true">Member</button><button type="button" data-mode="support" aria-pressed="false">Support</button><button type="button" data-mode="load" aria-pressed="false">Load</button><button type="button" data-mode="delete" aria-pressed="false">Delete</button></div>
+<label>Load per joint: <b id="load-v">20</b> kN<input id="load" type="range" min="1" max="100" value="20"></label>
+<label>Steel tube<select id="tube"></select></label><label>Yield strength<select id="steel"><option value="235">S235 (235 N/mm²)</option><option value="355">S355 (355 N/mm²)</option></select></label>
+<label class="check"><input id="deflect" type="checkbox" checked> Show deflected shape (exaggerated)</label>
+<p class="hint">Member: click two grid points. Support: click a joint to cycle pin, roller, none. Grid spacing is 1 m.</p></section>
+<section><p id="status" role="status"></p><div class="scroll"><svg id="board" viewBox="0 0 800 440" role="group" aria-label="Truss drawing"></svg></div><p class="key"><span class="t">■ tension (+ kN)</span> <span class="c">■ compression (− kN)</span> <span class="d">┄ deflected shape</span></p></section>
+<section><h2>Results</h2><dl id="readings"></dl><p class="hint">Simplified model: pinned joints, loads at joints only, self weight not applied, no partial safety factors.</p></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>

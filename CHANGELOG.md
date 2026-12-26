@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.17.0
+- Truss and Bridge Builder, PID Controller Tuning Lab and Robot Arm Simulator.
+
 ## 0.16.0
 - Editing dashboard (Pages CMS): descriptions, pictures, home page text, contact email and text pages can be changed without touching code.
 

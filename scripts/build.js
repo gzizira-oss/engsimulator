@@ -8,6 +8,9 @@ const fill = (template, values) => template.replace(/\{\{(\w+)\}\}/g, (m, k) => 
 const trim = s => s.replace(/\n$/, "");
 
 const APPS = {
+  truss: ["truss", ["src/apps/truss/engine.js", "src/apps/truss/ui.js"]],
+  pid: ["pid", ["src/apps/pid/engine.js", "src/apps/pid/ui.js"]],
+  robot: ["robot", ["src/apps/robot/engine.js", "src/apps/robot/ui.js"]],
   waves: ["waves", ["src/apps/waves/engine.js", "src/apps/waves/ui.js"]],
   orbit: ["orbit", ["src/apps/orbit/engine.js", "src/apps/orbit/ui.js"]],
   scope: ["scope", ["src/apps/scope/engine.js", "src/apps/scope/ui.js"]],
@@ -32,7 +35,7 @@ const s = settings(), esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const single = fill(trim(read("src/site/shell.html")), {
   HERO: esc(s.heroText), HOMEHEADING: esc(s.homeHeading), HOMETEXT: esc(s.homeText),
   CSS: trim(read("src/styles/main.css")),
-  APPS: `window.ENGINESIM=${embed(apps.engine)};window.SCOPESIM=${embed(apps.scope)};window.ORBITSIM=${embed(apps.orbit)};window.WAVESIM=${embed(apps.waves)};window.LOGICSIM=${embed(apps.logic)};window.GEARSIM=${embed(apps.gearbox)};window.PLCSIM=${embed(apps.plc)};window.CIRCUITSIM=${embed(apps.circuit)};window.FAULTLAB=${embed(apps.faultlab)};window.HYDROSIM=${embed(apps.hydrosim)};window.PNEUSIM=${embed(apps.pneusim)};window.ELECTROSIM=${embed(apps.electrosim)};`,
+  APPS: `window.TRUSSSIM=${embed(apps.truss)};window.PIDSIM=${embed(apps.pid)};window.ROBOTSIM=${embed(apps.robot)};window.ENGINESIM=${embed(apps.engine)};window.SCOPESIM=${embed(apps.scope)};window.ORBITSIM=${embed(apps.orbit)};window.WAVESIM=${embed(apps.waves)};window.LOGICSIM=${embed(apps.logic)};window.GEARSIM=${embed(apps.gearbox)};window.PLCSIM=${embed(apps.plc)};window.CIRCUITSIM=${embed(apps.circuit)};window.FAULTLAB=${embed(apps.faultlab)};window.HYDROSIM=${embed(apps.hydrosim)};window.PNEUSIM=${embed(apps.pneusim)};window.ELECTROSIM=${embed(apps.electrosim)};`,
   SCRIPT: script
 });
 fs.rmSync(DIST, { recursive: true, force: true }); fs.mkdirSync(DIST, { recursive: true });

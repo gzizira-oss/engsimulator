@@ -12,8 +12,11 @@ const EN = { id: "engine", cat: "thm", title: "Four-Stroke Engine Simulator", de
 const OS = { id: "scope", cat: "elec", title: "Oscilloscope Simulator", desc: "Two-channel oscilloscope with function generator, sum and XY Lissajous modes." };
 const OR = { id: "orbit", cat: "phy", title: "Gravity and Orbit Simulator", desc: "Launch bodies around a star and get circles, ellipses, escapes and crashes." };
 const WV = { id: "waves", cat: "phy", title: "Wave Interference Simulator", desc: "A ripple tank with sources and slits showing interference and diffraction." };
-const APPS = { waves: "WAVESIM", orbit: "ORBITSIM", scope: "SCOPESIM", engine: "ENGINESIM", logic: "LOGICSIM", gearbox: "GEARSIM", plc: "PLCSIM", circuit: "CIRCUITSIM", faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
-const ALL = () => [HS, PS, ES, FL, PL, CB, LS, GS, EN, OS, OR, WV].concat(TOOLS);
+const TB = { id: "truss", cat: "str", title: "Truss and Bridge Builder", desc: "Build a bridge or roof truss and see the force in every member, live." };
+const PD = { id: "pid", cat: "elec", title: "PID Controller Tuning Lab", desc: "Tune Kp, Ti and Td and watch the response, with Ziegler–Nichols starting values." };
+const RB = { id: "robot", cat: "mec", title: "Robot Arm Simulator", desc: "Move a three-joint arm with forward and inverse kinematics, then teach it a program." };
+const APPS = { truss: "TRUSSSIM", pid: "PIDSIM", robot: "ROBOTSIM", waves: "WAVESIM", orbit: "ORBITSIM", scope: "SCOPESIM", engine: "ENGINESIM", logic: "LOGICSIM", gearbox: "GEARSIM", plc: "PLCSIM", circuit: "CIRCUITSIM", faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
+const ALL = () => [TB, PD, RB, HS, PS, ES, FL, PL, CB, LS, GS, EN, OS, OR, WV].concat(TOOLS);
 if (typeof OVERRIDES !== "undefined") ALL().forEach(x => Object.assign(x, OVERRIDES[x.id]));
 const escText = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const ICONS = {
@@ -43,7 +46,7 @@ function thumb(id) {
   g.fillStyle = "#0b1022"; g.fillRect(0, 0, 800, 420);
   const tool = TOOLS.find(x => x.id === id);
   if (tool) { const v = defaults(tool); tool.draw ? tool.draw(g, v, tool.compute(v), 1.3) : tool.id === "units" ? unitsArt(g) : checkArt(g); }
-  else id === "engine" ? engineArt(g) : id === "scope" ? scopeArt(g) : id === "orbit" ? orbitArt(g) : id === "waves" ? wavesArt(g) : id === "logic" ? logicArt(g) : id === "gearbox" ? gearsArt(g) : id === "plc" ? plcArt(g) : id === "circuit" ? boardArt(g) : id === "faultlab" ? labArt(g) : id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
+  else id === "truss" ? trussArt(g) : id === "pid" ? pidArt(g) : id === "robot" ? robotArt(g) : id === "engine" ? engineArt(g) : id === "scope" ? scopeArt(g) : id === "orbit" ? orbitArt(g) : id === "waves" ? wavesArt(g) : id === "logic" ? logicArt(g) : id === "gearbox" ? gearsArt(g) : id === "plc" ? plcArt(g) : id === "circuit" ? boardArt(g) : id === "faultlab" ? labArt(g) : id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
   return cache[id] = c;
 }
 function unitsArt(g) { [["100 bar", 110], ["1450 psi", 210], ["10 MPa", 310]].forEach(([s, y], i) => D.text(g, 400, y, s, [INK, BLUE, RED][i], 56)); }
@@ -58,6 +61,9 @@ function gearsArt(g) { [[290, 210, 130, 18, BLUE], [520, 210, 90, 12, GOLD]].for
 function engineArt(g) { D.line(g, 320, 70, 320, 260, INK, 7); D.line(g, 480, 70, 480, 260, INK, 7); D.line(g, 320, 70, 480, 70, INK, 7); D.rect(g, 326, 130, 148, 60, STEEL, INK); D.line(g, 400, 160, 440, 290, INK, 12); D.line(g, 400, 330, 440, 290, GOLD, 14); D.circle(g, 400, 330, 16, "#0b1022", INK); D.circle(g, 400, 100, 18, GOLD, GOLD); }
 function scopeArt(g) { D.rect(g, 130, 60, 540, 300, "#030712", BLUE); const a = [], b = []; for (let i = 0; i <= 100; i++) { const x = 140 + i * 5.2; a.push([x, 170 - 70 * Math.sin(i / 100 * 4 * PI)]); b.push([x, 260 - 45 * Math.sign(Math.sin(i / 100 * 8 * PI + .01))]); } D.poly(g, a, GOLD, 4); D.poly(g, b, BLUE, 4); }
 function orbitArt(g) { D.circle(g, 400, 210, 34, GOLD, GOLD); [[120, 120, BLUE], [250, 130, INK]].forEach(([a, b, c], k) => { const p = []; for (let i = 0; i <= 60; i++) { const t = i / 60 * 2 * PI; p.push([400 + k * 70 + a * Math.cos(t), 210 + b * Math.sin(t)]); } D.poly(g, p, c, 3); D.circle(g, 400 + k * 70 + a, 210, 12, c, INK); }); }
+function trussArt(g) { const b = [140, 270, 400, 530, 660], t = [270, 400, 530]; b.slice(1).forEach((x, i) => D.line(g, b[i], 290, x, 290, BLUE, 8)); [[140, 270], [660, 530]].forEach(([a, c]) => D.line(g, a, 290, c, 140, RED, 8)); D.line(g, 270, 140, 530, 140, RED, 8); t.forEach(x => D.line(g, x, 140, x, 290, STEEL, 6)); D.line(g, 270, 140, 400, 290, BLUE, 6); D.line(g, 530, 140, 400, 290, BLUE, 6); [...b.map(x => [x, 290]), ...t.map(x => [x, 140])].forEach(([x, y]) => D.circle(g, x, y, 9, INK, INK)); [270, 400, 530].forEach(x => D.arrow(g, x, 305, x, 370)); }
+function pidArt(g) { D.line(g, 100, 370, 720, 370, STEEL, 3); D.line(g, 100, 60, 100, 370, STEEL, 3); D.line(g, 100, 160, 720, 160, INK, 3); const p = []; for (let i = 0; i <= 120; i++) { const t = i / 12; p.push([100 + i * 5.1, 370 - 210 * (1 - Math.exp(-t / 1.8) * (Math.cos(1.5 * t) + .55 * Math.sin(1.5 * t)))]); } D.poly(g, p, BLUE, 7); }
+function robotArt(g) { D.rect(g, 190, 340, 100, 40, STEEL, INK); D.line(g, 240, 340, 320, 130, BLUE, 30); D.line(g, 320, 130, 530, 160, BLUE, 22); D.line(g, 530, 160, 550, 260, GOLD, 12); [[240, 340], [320, 130], [530, 160]].forEach(([x, y]) => D.circle(g, x, y, 18, "#0b1022", INK)); D.line(g, 450, 380, 660, 380, STEEL, 5); }
 function wavesArt(g) { [150, 270].forEach(y => { for (let r = 30; r < 300; r += 45) { const p = []; for (let i = -20; i <= 20; i++) { const t = i / 20 * 1.2; p.push([200 + r * Math.cos(t), y + r * Math.sin(t) * .6]); } D.poly(g, p, r % 90 === 30 ? BLUE : STEEL, 3); } D.circle(g, 200, y, 10, GOLD, GOLD); }); }
 function circuitArt(g) {
   D.rect(g, 250, 40, 300, 70); D.rect(g, 370, 40, 18, 70, INK); D.line(g, 388, 75, 620, 75, INK, 14);

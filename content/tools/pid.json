@@ -1,0 +1,10 @@
+{
+ "name": "PID Controller Tuning Lab",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
+ "principle": "A PID controller reacts to the present error (P), the accumulated error (I) and the rate of change (D).",
+ "formula": "Output = Kp × (error + (1 ÷ Ti) × integral of error − Td × rate of change of the measurement).",
+ "tryThis": "Set Ti to zero and see the remaining error. Then add integral action until it disappears."
+}

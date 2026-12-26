@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Arm Simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>Robot Arm Simulator</h1></header>
+<main>
+<section><h2>Joints</h2><label>Shoulder: <b id="j1-v"></b>°<input id="j1" type="range" min="-180" max="180"></label><label>Elbow: <b id="j2-v"></b>°<input id="j2" type="range" min="-170" max="170"></label><label>Wrist: <b id="j3-v"></b>°<input id="j3" type="range" min="-180" max="180"></label>
+<h2>Target</h2><label>Tool angle: <b id="phi-v"></b>°<input id="phi" type="range" min="-180" max="180" value="0"></label><label>Elbow solution<select id="elbow"><option value="-1">Elbow up</option><option value="1">Elbow down</option></select></label></section>
+<section><p id="status" role="status"></p><div class="scroll"><canvas id="cell" width="800" height="480" aria-label="Robot work cell. Click or drag to move the tool"></canvas></div><p class="hint">Click or drag in the work cell to move the tool (inverse kinematics), or move the joint sliders (forward kinematics).</p></section>
+<section><h2>Position</h2><dl id="readings"></dl><h2>Program</h2><div class="bar"><button type="button" id="teach">Teach point</button><button type="button" id="play">▶ Run</button><button type="button" id="wipe">Clear</button></div>
+<label>Time per move<select id="speed"><option value="1500">Slow</option><option value="800" selected>Normal</option><option value="300">Fast</option></select></label><ol id="list"></ol></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>
