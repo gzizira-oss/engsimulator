@@ -1,0 +1,10 @@
+{
+ "name": "Traffic Flow Simulator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
+ "principle": "Each driver speeds up when there is room, slows for the car ahead and sometimes brakes without reason. Jams emerge from these rules alone.",
+ "formula": "Flow = density × mean speed. Above a critical density, adding cars reduces the flow.",
+ "tryThis": "Set random braking to 0 %, then to 30 %, with the same number of cars."
+}

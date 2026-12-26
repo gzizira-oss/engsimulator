@@ -15,8 +15,12 @@ const WV = { id: "waves", cat: "phy", title: "Wave Interference Simulator", desc
 const TB = { id: "truss", cat: "str", title: "Truss and Bridge Builder", desc: "Build a bridge or roof truss and see the force in every member, live." };
 const PD = { id: "pid", cat: "elec", title: "PID Controller Tuning Lab", desc: "Tune Kp, Ti and Td and watch the response, with Ziegler–Nichols starting values." };
 const RB = { id: "robot", cat: "mec", title: "Robot Arm Simulator", desc: "Move a three-joint arm with forward and inverse kinematics, then teach it a program." };
-const APPS = { truss: "TRUSSSIM", pid: "PIDSIM", robot: "ROBOTSIM", waves: "WAVESIM", orbit: "ORBITSIM", scope: "SCOPESIM", engine: "ENGINESIM", logic: "LOGICSIM", gearbox: "GEARSIM", plc: "PLCSIM", circuit: "CIRCUITSIM", faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
-const ALL = () => [TB, PD, RB, HS, PS, ES, FL, PL, CB, LS, GS, EN, OS, OR, WV].concat(TOOLS);
+const CN = { id: "cnc", cat: "man", title: "CNC G-code Simulator", desc: "Write G-code and watch the milling tool cut the part, with time and error checks." };
+const TI = { id: "titration", cat: "chm", title: "Acid–Base Titration Lab", desc: "Add base drop by drop, watch the indicator change and draw the pH curve." };
+const EC = { id: "ecology", cat: "bio", title: "Epidemic and Ecosystem Simulator", desc: "See how outbreaks, vaccination and predator–prey cycles behave." };
+const TF = { id: "traffic", cat: "trf", title: "Traffic Flow Simulator", desc: "Watch phantom jams appear, and test speed limits and traffic lights." };
+const APPS = { cnc: "CNCSIM", titration: "TITRASIM", ecology: "ECOSIM", traffic: "TRAFFICSIM", truss: "TRUSSSIM", pid: "PIDSIM", robot: "ROBOTSIM", waves: "WAVESIM", orbit: "ORBITSIM", scope: "SCOPESIM", engine: "ENGINESIM", logic: "LOGICSIM", gearbox: "GEARSIM", plc: "PLCSIM", circuit: "CIRCUITSIM", faultlab: "FAULTLAB", hydrosim: "HYDROSIM", pneusim: "PNEUSIM", electrosim: "ELECTROSIM" };
+const ALL = () => [CN, TI, EC, TF, TB, PD, RB, HS, PS, ES, FL, PL, CB, LS, GS, EN, OS, OR, WV].concat(TOOLS);
 if (typeof OVERRIDES !== "undefined") ALL().forEach(x => Object.assign(x, OVERRIDES[x.id]));
 const escText = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const ICONS = {
@@ -30,10 +34,14 @@ const ICONS = {
   civ: '<path d="M4 27V15l12-9 12 9v12ZM12 27v-8h8v8"/>',
   nrg: '<circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3"/>',
   fin: '<path d="M5 27h22M8 27v-8M14 27V13M20 27v-11M26 27V7"/>',
+  man: '<path d="M11 4h10v9l-3 4v8l-2 4-2-4v-8l-3-4Z"/>',
+  chm: '<path d="M12 4h8M14 4v8L6 27h20L18 12V4M10 21h12"/>',
+  bio: '<path d="M7 25C7 11 14 6 26 6c0 13-6 20-15 19M6 28c3-8 8-12 14-15"/>',
+  trf: '<path d="M10 28 14 4M22 28 18 4M16 7v3M16 15v3M16 23v3"/>',
   aut: '<path d="M5 22v-6l3-7h16l3 7v6ZM5 16h22M9 22v4M23 22v4"/>',
   msr: '<path d="M4 22 22 4l6 6-18 18ZM9 19l3 3M13 15l2 2M17 11l3 3"/>'
 };
-const BLURB = { str: "Stress, torsion, springs, bearings and welds.", phy: "Optics, waves, motion, decay and pH.", hyd: "Cylinders, pumps, pipes, accumulators and circuits.", mec: "Gears, linkages, beams, vibration and belts.", elec: "Circuits, power, timers and logic.", pne: "Cylinders, compressors and air receivers.", thm: "Flow, gases, heat and engine cycles.", msr: "Practise reading precision instruments.", civ: "Concrete, bricks, paint and floor tiles.", nrg: "Solar panels, electricity cost and battery runtime.", fin: "Loans, savings growth, discount and tax.", aut: "Fuel cost, tire sizes and engine displacement." };
+const BLURB = { man: "CNC programming and machining.", chm: "Titrations, acids and bases.", bio: "Epidemics, predators and prey.", trf: "Traffic flow, jams and signals.", str: "Stress, torsion, springs, bearings and welds.", phy: "Optics, waves, motion, decay and pH.", hyd: "Cylinders, pumps, pipes, accumulators and circuits.", mec: "Gears, linkages, beams, vibration and belts.", elec: "Circuits, power, timers and logic.", pne: "Cylinders, compressors and air receivers.", thm: "Flow, gases, heat and engine cycles.", msr: "Practise reading precision instruments.", civ: "Concrete, bricks, paint and floor tiles.", nrg: "Solar panels, electricity cost and battery runtime.", fin: "Loans, savings growth, discount and tax.", aut: "Fuel cost, tire sizes and engine displacement." };
 const icon = c => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[c]}</svg>`;
 const LINK = id => window.SLUGS ? (id ? window.SLUGS[id] || id : "index") + ".html" : "#" + id;
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -46,7 +54,7 @@ function thumb(id) {
   g.fillStyle = "#0b1022"; g.fillRect(0, 0, 800, 420);
   const tool = TOOLS.find(x => x.id === id);
   if (tool) { const v = defaults(tool); tool.draw ? tool.draw(g, v, tool.compute(v), 1.3) : tool.id === "units" ? unitsArt(g) : checkArt(g); }
-  else id === "truss" ? trussArt(g) : id === "pid" ? pidArt(g) : id === "robot" ? robotArt(g) : id === "engine" ? engineArt(g) : id === "scope" ? scopeArt(g) : id === "orbit" ? orbitArt(g) : id === "waves" ? wavesArt(g) : id === "logic" ? logicArt(g) : id === "gearbox" ? gearsArt(g) : id === "plc" ? plcArt(g) : id === "circuit" ? boardArt(g) : id === "faultlab" ? labArt(g) : id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
+  else id === "cnc" ? cncArt(g) : id === "titration" ? titrationArt(g) : id === "ecology" ? ecologyArt(g) : id === "traffic" ? trafficArt(g) : id === "truss" ? trussArt(g) : id === "pid" ? pidArt(g) : id === "robot" ? robotArt(g) : id === "engine" ? engineArt(g) : id === "scope" ? scopeArt(g) : id === "orbit" ? orbitArt(g) : id === "waves" ? wavesArt(g) : id === "logic" ? logicArt(g) : id === "gearbox" ? gearsArt(g) : id === "plc" ? plcArt(g) : id === "circuit" ? boardArt(g) : id === "faultlab" ? labArt(g) : id === "pneusim" ? pneuArt(g) : id === "electrosim" ? ladderArt(g) : circuitArt(g);
   return cache[id] = c;
 }
 function unitsArt(g) { [["100 bar", 110], ["1450 psi", 210], ["10 MPa", 310]].forEach(([s, y], i) => D.text(g, 400, y, s, [INK, BLUE, RED][i], 56)); }
@@ -61,6 +69,10 @@ function gearsArt(g) { [[290, 210, 130, 18, BLUE], [520, 210, 90, 12, GOLD]].for
 function engineArt(g) { D.line(g, 320, 70, 320, 260, INK, 7); D.line(g, 480, 70, 480, 260, INK, 7); D.line(g, 320, 70, 480, 70, INK, 7); D.rect(g, 326, 130, 148, 60, STEEL, INK); D.line(g, 400, 160, 440, 290, INK, 12); D.line(g, 400, 330, 440, 290, GOLD, 14); D.circle(g, 400, 330, 16, "#0b1022", INK); D.circle(g, 400, 100, 18, GOLD, GOLD); }
 function scopeArt(g) { D.rect(g, 130, 60, 540, 300, "#030712", BLUE); const a = [], b = []; for (let i = 0; i <= 100; i++) { const x = 140 + i * 5.2; a.push([x, 170 - 70 * Math.sin(i / 100 * 4 * PI)]); b.push([x, 260 - 45 * Math.sign(Math.sin(i / 100 * 8 * PI + .01))]); } D.poly(g, a, GOLD, 4); D.poly(g, b, BLUE, 4); }
 function orbitArt(g) { D.circle(g, 400, 210, 34, GOLD, GOLD); [[120, 120, BLUE], [250, 130, INK]].forEach(([a, b, c], k) => { const p = []; for (let i = 0; i <= 60; i++) { const t = i / 60 * 2 * PI; p.push([400 + k * 70 + a * Math.cos(t), 210 + b * Math.sin(t)]); } D.poly(g, p, c, 3); D.circle(g, 400 + k * 70 + a, 210, 12, c, INK); }); }
+function cncArt(g) { D.rect(g, 160, 60, 480, 300, "#26335c", STEEL); D.poly(g, [[240, 120], [560, 120], [560, 300], [240, 300], [240, 120]], BLUE, 30); D.circle(g, 560, 210, 30, null, GOLD); D.line(g, 100, 380, 240, 300, GOLD, 3, [10, 8]); }
+function titrationArt(g) { D.rect(g, 190, 30, 36, 190, null, INK); D.rect(g, 190, 90, 36, 130, "#14385c", INK); D.poly(g, [[185, 250], [235, 250], [235, 290], [290, 390], [130, 390], [185, 290], [185, 250]], INK, 5); D.poly(g, [[163, 330], [257, 330], [290, 390], [130, 390]], null, 0, "#c2247c"); const p = []; for (let i = 0; i <= 80; i++) { const t = i / 80; p.push([380 + t * 330, 340 - 60 * t - 190 / (1 + Math.exp(-(t - .55) * 28))]); } D.poly(g, p, BLUE, 7); }
+function ecologyArt(g) { const a = [], b = [], c = []; for (let i = 0; i <= 120; i++) { const x = 100 + i * 5; a.push([x, 230 - 110 * Math.sin(i / 16)]); b.push([x, 270 - 80 * Math.sin(i / 16 - 1.6)]); c.push([x, 370 - 250 * Math.exp(-(((i - 55) / 17) ** 2))]); } D.poly(g, a, "#3ddc97", 7); D.poly(g, b, BLUE, 5); D.poly(g, c, RED, 7); }
+function trafficArt(g) { D.rect(g, 60, 150, 680, 120, "#18213f", STEEL); D.line(g, 60, 210, 740, 210, INK, 3, [30, 24]); [[110, "#3ddc97"], [250, "#3ddc97"], [400, GOLD], [480, RED], [556, RED], [632, RED]].forEach(([x, c]) => D.rect(g, x, 165, 62, 30, c, c)); [[140, "#3ddc97"], [430, "#3ddc97"]].forEach(([x, c]) => D.rect(g, x, 228, 62, 30, c, c)); D.circle(g, 716, 110, 26, RED, INK); D.line(g, 716, 136, 716, 150, INK, 6); }
 function trussArt(g) { const b = [140, 270, 400, 530, 660], t = [270, 400, 530]; b.slice(1).forEach((x, i) => D.line(g, b[i], 290, x, 290, BLUE, 8)); [[140, 270], [660, 530]].forEach(([a, c]) => D.line(g, a, 290, c, 140, RED, 8)); D.line(g, 270, 140, 530, 140, RED, 8); t.forEach(x => D.line(g, x, 140, x, 290, STEEL, 6)); D.line(g, 270, 140, 400, 290, BLUE, 6); D.line(g, 530, 140, 400, 290, BLUE, 6); [...b.map(x => [x, 290]), ...t.map(x => [x, 140])].forEach(([x, y]) => D.circle(g, x, y, 9, INK, INK)); [270, 400, 530].forEach(x => D.arrow(g, x, 305, x, 370)); }
 function pidArt(g) { D.line(g, 100, 370, 720, 370, STEEL, 3); D.line(g, 100, 60, 100, 370, STEEL, 3); D.line(g, 100, 160, 720, 160, INK, 3); const p = []; for (let i = 0; i <= 120; i++) { const t = i / 12; p.push([100 + i * 5.1, 370 - 210 * (1 - Math.exp(-t / 1.8) * (Math.cos(1.5 * t) + .55 * Math.sin(1.5 * t)))]); } D.poly(g, p, BLUE, 7); }
 function robotArt(g) { D.rect(g, 190, 340, 100, 40, STEEL, INK); D.line(g, 240, 340, 320, 130, BLUE, 30); D.line(g, 320, 130, 530, 160, BLUE, 22); D.line(g, 530, 160, 550, 260, GOLD, 12); [[240, 340], [320, 130], [530, 160]].forEach(([x, y]) => D.circle(g, x, y, 18, "#0b1022", INK)); D.line(g, 450, 380, 660, 380, STEEL, 5); }
@@ -77,7 +89,7 @@ const section = (c, list, carousel) => `<section class="cat" aria-labelledby="h-
 function renderHome() {
   $("#facts").textContent = `${ALL().length} SIMULATORS · ${Object.keys(CATS).length} SUBJECTS · NO SIGN-UP`;
   $("#sections").innerHTML = Object.keys(CATS).map(c => section(c, ALL().filter(x => x.cat === c), true)).join("");
-  $("#tiles").innerHTML = Object.keys(CATS).map(c => `<a class="tile" href="#cat-${c}">${icon(c)}<b>${CATS[c]}</b><span>${BLURB[c]}</span><small>${ALL().filter(x => x.cat === c).length} simulators</small></a>`).join("") + `<a class="tile" href="#library"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5zM18 18h9v9h-9z"/></svg><b>Simulation Library</b><span>Everything in one list.</span><small>${ALL().length} simulators</small></a>`;
+  $("#tiles").innerHTML = Object.keys(CATS).map(c => `<a class="tile" href="#cat-${c}">${icon(c)}<b>${CATS[c]}</b><span>${BLURB[c]}</span><small>${ALL().filter(x => x.cat === c).length} simulator${ALL().filter(x => x.cat === c).length > 1 ? "s" : ""}</small></a>`).join("") + `<a class="tile" href="#library"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5zM18 18h9v9h-9z"/></svg><b>Simulation Library</b><span>Everything in one list.</span><small>${ALL().length} simulators</small></a>`;
   paint(home);
   $("#sections").querySelectorAll(".carousel").forEach(c => { const t = c.querySelector(".track"); c.querySelector(".prev").onclick = () => t.scrollBy({ left: -t.clientWidth * .85, behavior: "smooth" }); c.querySelector(".next").onclick = () => t.scrollBy({ left: t.clientWidth * .85, behavior: "smooth" }); });
 }

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.18.0
+- New subjects: Manufacturing, Chemistry, Biology & Ecology, Transport, each with an interactive simulator.
+
 ## 0.17.0
 - Truss and Bridge Builder, PID Controller Tuning Lab and Robot Arm Simulator.
 

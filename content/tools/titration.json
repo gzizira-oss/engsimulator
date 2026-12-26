@@ -1,0 +1,10 @@
+{
+ "name": "Acid–Base Titration Lab",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
+ "principle": "A base of known concentration is added until it has exactly neutralised the acid: the equivalence point.",
+ "formula": "Acid concentration × acid volume = base concentration × base volume at equivalence. At half that volume a weak acid has pH = pKa.",
+ "tryThis": "Use methyl orange with acetic acid and explain why the colour changes too early."
+}

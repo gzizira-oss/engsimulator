@@ -1,0 +1,10 @@
+{
+ "name": "Epidemic and Ecosystem Simulator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
+ "principle": "Populations change through the rates that link them: infection and recovery, or birth, hunting and death.",
+ "formula": "Herd immunity threshold = 1 − 1 ÷ R0. Lotka–Volterra: prey growth a·x − b·x·y, predator growth d·x·y − c·y.",
+ "tryThis": "Set R0 to 3 and find the vaccination level that stops the outbreak."
+}

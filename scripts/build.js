@@ -1,6 +1,7 @@
 // builds dist/EngSimulator.html (offline, one file) and dist/site/ (one page per tool)
 const fs = require("fs"), path = require("path");
 const { ROOT, read, calculatorFiles, infoScript } = require("../lib/sources");
+const { load } = require("../lib/sources");
 const { settings } = require("../lib/content");
 const buildSite = require("./site");
 const DIST = path.join(ROOT, "dist");
@@ -8,6 +9,10 @@ const fill = (template, values) => template.replace(/\{\{(\w+)\}\}/g, (m, k) => 
 const trim = s => s.replace(/\n$/, "");
 
 const APPS = {
+  cnc: ["cnc", ["src/apps/cnc/engine.js", "src/apps/cnc/ui.js"]],
+  titration: ["titration", ["src/apps/titration/engine.js", "src/apps/titration/ui.js"]],
+  ecology: ["ecology", ["src/apps/ecology/engine.js", "src/apps/ecology/ui.js"]],
+  traffic: ["traffic", ["src/apps/traffic/engine.js", "src/apps/traffic/ui.js"]],
   truss: ["truss", ["src/apps/truss/engine.js", "src/apps/truss/ui.js"]],
   pid: ["pid", ["src/apps/pid/engine.js", "src/apps/pid/ui.js"]],
   robot: ["robot", ["src/apps/robot/engine.js", "src/apps/robot/ui.js"]],
@@ -33,9 +38,9 @@ const script = [...calculatorFiles().map(read), infoScript(), ...["pro-ui.js", "
 const embed = html => JSON.stringify(html).replace(/<\//g, "<\\/");
 const s = settings(), esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const single = fill(trim(read("src/site/shell.html")), {
-  HERO: esc(s.heroText), HOMEHEADING: esc(s.homeHeading), HOMETEXT: esc(s.homeText),
+  SUBJECTS: Object.entries(load().CATS).map(([k, n]) => `<a href="#cat-${k}">${esc(n)}</a>`).join("\n"), HERO: esc(s.heroText), HOMEHEADING: esc(s.homeHeading), HOMETEXT: esc(s.homeText),
   CSS: trim(read("src/styles/main.css")),
-  APPS: `window.TRUSSSIM=${embed(apps.truss)};window.PIDSIM=${embed(apps.pid)};window.ROBOTSIM=${embed(apps.robot)};window.ENGINESIM=${embed(apps.engine)};window.SCOPESIM=${embed(apps.scope)};window.ORBITSIM=${embed(apps.orbit)};window.WAVESIM=${embed(apps.waves)};window.LOGICSIM=${embed(apps.logic)};window.GEARSIM=${embed(apps.gearbox)};window.PLCSIM=${embed(apps.plc)};window.CIRCUITSIM=${embed(apps.circuit)};window.FAULTLAB=${embed(apps.faultlab)};window.HYDROSIM=${embed(apps.hydrosim)};window.PNEUSIM=${embed(apps.pneusim)};window.ELECTROSIM=${embed(apps.electrosim)};`,
+  APPS: `window.CNCSIM=${embed(apps.cnc)};window.TITRASIM=${embed(apps.titration)};window.ECOSIM=${embed(apps.ecology)};window.TRAFFICSIM=${embed(apps.traffic)};window.TRUSSSIM=${embed(apps.truss)};window.PIDSIM=${embed(apps.pid)};window.ROBOTSIM=${embed(apps.robot)};window.ENGINESIM=${embed(apps.engine)};window.SCOPESIM=${embed(apps.scope)};window.ORBITSIM=${embed(apps.orbit)};window.WAVESIM=${embed(apps.waves)};window.LOGICSIM=${embed(apps.logic)};window.GEARSIM=${embed(apps.gearbox)};window.PLCSIM=${embed(apps.plc)};window.CIRCUITSIM=${embed(apps.circuit)};window.FAULTLAB=${embed(apps.faultlab)};window.HYDROSIM=${embed(apps.hydrosim)};window.PNEUSIM=${embed(apps.pneusim)};window.ELECTROSIM=${embed(apps.electrosim)};`,
   SCRIPT: script
 });
 fs.rmSync(DIST, { recursive: true, force: true }); fs.mkdirSync(DIST, { recursive: true });

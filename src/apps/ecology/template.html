@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epidemic and Ecosystem Simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>Epidemic and Ecosystem Simulator</h1><label class="inline">Model <select id="mode"><option value="sir">Epidemic (SIR)</option><option value="lv">Predators and prey</option></select></label></header>
+<main>
+<section><div id="epi"><label>Each case infects (R0): <b id="r0-v"></b><input id="r0" type="range" min="0.5" max="8" step="0.1" value="2.5"></label><label>Days infectious: <b id="period-v"></b><input id="period" type="range" min="2" max="21" value="7"></label><label>Vaccinated at the start: <b id="vac-v"></b> %<input id="vac" type="range" min="0" max="95" value="0"></label></div>
+<div id="eco" hidden><label>Prey birth rate: <b id="a-v"></b><input id="a" type="range" min="0.1" max="1.5" step="0.05" value="0.6"></label><label>Hunting rate: <b id="b-v"></b><input id="b" type="range" min="0.01" max="0.08" step="0.005" value="0.025"></label><label>Predator death rate: <b id="c-v"></b><input id="c" type="range" min="0.1" max="1.5" step="0.05" value="0.8"></label><label>Predator growth per prey: <b id="d-v"></b><input id="d" type="range" min="0.005" max="0.05" step="0.005" value="0.02"></label><label>Prey at start: <b id="x-v"></b><input id="x" type="range" min="5" max="100" value="40"></label><label>Predators at start: <b id="y-v"></b><input id="y" type="range" min="2" max="60" value="9"></label></div></section>
+<section><p id="status" role="status"></p><div class="scroll"><canvas id="plot" width="800" height="440" role="img" aria-label="Population curves"></canvas></div></section>
+<section><h2>Results</h2><dl id="readings"></dl><p class="hint">Teaching models with a well mixed, closed population. They show how the mechanisms work and do not forecast a real disease or ecosystem.</p></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>

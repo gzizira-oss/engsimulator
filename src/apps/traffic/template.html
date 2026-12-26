@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic Flow Simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>Traffic Flow Simulator</h1><button type="button" id="run">⏸ Pause</button><button type="button" id="reset">Reset</button></header>
+<main>
+<section><label>Cars on the road: <b id="cars-v"></b><input id="cars" type="range" min="5" max="120" value="40"></label><label>Speed limit: <b id="vmax-v"></b> cells/s (<b id="kmh"></b> km/h)<input id="vmax" type="range" min="1" max="5" value="5"></label><label>Drivers who brake for no reason: <b id="brake-v"></b> %<input id="brake" type="range" min="0" max="50" value="20"></label>
+<label class="check"><input id="light" type="checkbox"> Traffic light</label><label>Green and red time: <b id="cycle-v"></b> s<input id="cycle" type="range" min="10" max="60" value="30"></label></section>
+<section><p class="hint">A 1.5 km ring road, seen as a strip. Green cars are fast, red cars are stopped.</p><div class="scroll"><canvas id="road" width="800" height="90" role="img" aria-label="Road with cars"></canvas><canvas id="history" width="800" height="260" role="img" aria-label="Position of the cars over time"></canvas></div><p class="hint">Below: the road over time (newest at the bottom). Red bands drifting backwards are phantom jams.</p></section>
+<section><h2>Measurements</h2><dl id="readings"></dl><p class="hint">Nagel–Schreckenberg model. Add cars one step at a time and watch the flow rise, then collapse.</p></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>

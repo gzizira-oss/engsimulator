@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNC G-code Simulator</title><style>{{CSS}}</style></head><body>
+<header><h1>CNC G-code Simulator</h1><label class="inline">Example <select id="preset"><option value="square">Square</option><option value="slot">Circle and slot</option><option value="letter">Letter E</option></select></label><button type="button" id="run">▶ Run program</button></header>
+<main>
+<section><label>G-code<textarea id="code" rows="18" spellcheck="false"></textarea></label><label>Tool diameter: <b id="tool-v">6</b> mm<input id="tool" type="range" min="2" max="16" value="6"></label></section>
+<section><p id="status" role="status"></p><div class="scroll"><canvas id="bed" width="800" height="600" role="img" aria-label="Top view of the tool path"></canvas></div><p class="hint">Blue: material removed. Dashed yellow: rapid moves. Position: <b id="pos"></b></p></section>
+<section><h2>Program</h2><dl id="readings"></dl><h2>Commands</h2><p class="hint">G0 rapid · G1 straight cut · G2 / G3 arc clockwise / anticlockwise (I, J) · G90 absolute · G91 incremental · M3 / M5 spindle on / off · M30 end. A learning model: always verify programs on your own machine.</p></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>

@@ -1,0 +1,10 @@
+{
+ "name": "CNC G-code Simulator",
+ "description": "",
+ "image": "",
+ "imageAlt": "",
+ "details": "",
+ "principle": "A CNC machine follows a program of coordinates: rapid moves bring the tool into place, feed moves cut straight lines or arcs.",
+ "formula": "Time = path length ÷ feed rate. An arc is defined by its end point and the centre offsets I and J from the start point.",
+ "tryThis": "Change the square into a circle with one G2 line."
+}

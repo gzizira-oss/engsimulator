@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titration Lab</title><style>{{CSS}}</style></head><body>
+<header><h1>Acid–Base Titration Lab</h1></header>
+<main>
+<section><label>Acid in the flask<select id="acid"><option value="hcl">Hydrochloric acid (strong)</option><option value="formic">Formic acid (pKa 3.75)</option><option value="acetic" selected>Acetic acid (pKa 4.76)</option><option value="hocl">Hypochlorous acid (pKa 7.53)</option></select></label>
+<label>Acid concentration: <b id="ca-v"></b> mol/L<input id="ca" type="range" min="0.01" max="0.5" step="0.01" value="0.1"></label><label>Acid volume: <b id="va-v"></b> mL<input id="va" type="range" min="10" max="50" value="25"></label><label>NaOH concentration: <b id="cb-v"></b> mol/L<input id="cb" type="range" min="0.05" max="0.5" step="0.01" value="0.1"></label>
+<label>Indicator<select id="ind"><option value="phenol">Phenolphthalein</option><option value="btb">Bromothymol blue</option><option value="orange">Methyl orange</option></select></label><label class="check"><input id="curve" type="checkbox"> Show the whole curve and the answer</label></section>
+<section><div class="bar"><button type="button" id="drop">Add a drop (0.05 mL)</button><button type="button" id="one">Add 1 mL</button><button type="button" id="empty">Start again</button></div><label>NaOH added: <b id="vb-v"></b> mL<input id="vb" type="range" min="0" step="0.05" value="0"></label><div class="scroll"><canvas id="plot" width="800" height="460" role="img" aria-label="Burette, flask and titration curve"></canvas></div></section>
+<section><h2>Readings</h2><dl id="readings"></dl><p class="hint">Stop at the first lasting colour change, then tick the box to check. The shaded band is the indicator's range: it should sit on the steep part of the curve. Ideal solutions at 25 °C.</p></section>
+</main>
+<script>{{SCRIPT}}</script></body></html>
